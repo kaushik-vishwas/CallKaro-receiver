@@ -15,7 +15,13 @@
         "CAMERA",
         "RECORD_AUDIO",
         "MODIFY_AUDIO_SETTINGS",
-        "INTERNET"
+        "INTERNET",
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "WAKE_LOCK",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_MICROPHONE",
+        "FOREGROUND_SERVICE_CAMERA"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#7C3AED"
@@ -27,10 +33,20 @@
       "infoPlist": {
         "NSCameraUsageDescription": "Callkaro needs camera access for video calls.",
         "NSMicrophoneUsageDescription": "Callkaro needs microphone access for video calls.",
+        "UIBackgroundModes": ["audio", "voip"],
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true
         }
       }
-    }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#7C3AED",
+          "defaultChannel": "ongoing-calls"
+        }
+      ]
+    ]
   }
 }

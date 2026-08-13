@@ -15,6 +15,7 @@ import {useScreenInsets} from '@shared/hooks';
 import {MockVideoStage} from '../components/MockVideoStage';
 import {StreamCallStage} from '../components/StreamCallStage';
 import {getVideoCallProvider} from '../providers/videoCallProvider';
+import {useOngoingCallKeepAlive} from '../hooks/useOngoingCallKeepAlive';
 import {videoCallingService} from '../services/videoCalling.service';
 import {CallSession} from '../types/videoCalling.types';
 import {formatCallTimer} from '../utils/formatCallTimer';
@@ -247,6 +248,16 @@ export function VideoCallScreen(): React.JSX.Element {
     void getVideoCallProvider().flipCamera?.();
   };
 
+  const keepAliveEnabled =
+    Boolean(session) &&
+    (session?.status === 'connected' || session?.status === 'accepted');
+
+  useOngoingCallKeepAlive({
+    enabled: keepAliveEnabled,
+    callId: callId || '',
+    peerName: session?.caller?.name || 'User',
+  });
+
   if (loading || !session) {
     return (
       <View style={[styles.loading, {paddingTop: insets.top}]}>
@@ -261,8 +272,27 @@ export function VideoCallScreen(): React.JSX.Element {
   return (
     <View style={[styles.root, {paddingTop: insets.top}]}>
       <StatusBar barStyle="light-content" />
-      {liveVideo ? <StreamCallStage active /> : null}
-      <View style={liveVideo ? StyleSheet.absoluteFillObject : {flex: 1}}>
+      {liveVideo ? (
+        <StreamCallStage active>
+          <MockVideoStage
+            remoteName={session.caller.name}
+            remoteAvatar={session.caller.avatarUrl}
+            caller={session.caller}
+            statusLabel={connected ? undefined : session.status}
+            timerLabel={connected ? formatCallTimer(elapsed) : undefined}
+            earningsInr={liveEarningsInr}
+            muted={muted}
+            cameraFlipped={flipped}
+            connected={connected}
+            bottomInset={insets.bottom}
+            liveVideoBehind={liveVideo}
+            onToggleMute={onToggleMute}
+            onFlipCamera={onFlipCamera}
+            onEnd={onEnd}
+            onSubmitReport={onSubmitReport}
+          />
+        </StreamCallStage>
+      ) : (
         <MockVideoStage
           remoteName={session.caller.name}
           remoteAvatar={session.caller.avatarUrl}
@@ -274,13 +304,13 @@ export function VideoCallScreen(): React.JSX.Element {
           cameraFlipped={flipped}
           connected={connected}
           bottomInset={insets.bottom}
-          liveVideoBehind={liveVideo}
+          liveVideoBehind={false}
           onToggleMute={onToggleMute}
           onFlipCamera={onFlipCamera}
           onEnd={onEnd}
           onSubmitReport={onSubmitReport}
         />
-      </View>
+      )}
     </View>
   );
 }

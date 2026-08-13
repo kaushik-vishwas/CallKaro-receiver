@@ -2,6 +2,7 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Dimensions,
   FlatList,
   Image,
   Keyboard,
@@ -81,6 +82,7 @@ export function ChatScreen(): React.JSX.Element {
   const [draft, setDraft] = useState('');
   const [peerTyping, setPeerTyping] = useState(false);
   const [keyboardPad, setKeyboardPad] = useState(0);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [reasonOpen, setReasonOpen] = useState(false);
@@ -174,15 +176,56 @@ export function ChatScreen(): React.JSX.Element {
       Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
     const hideEvent =
       Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const timers: Array<ReturnType<typeof setTimeout>> = [];
+
+    const applyPad = (e: {endCoordinates?: {height?: number; screenY?: number}}) => {
+      // Window overlap: ~0 after adjustResize; full keyboard when resize is disabled
+      // (edge-to-edge). Keep enough clearance for Android IME suggestion/toolbar row.
+      const winH = Dimensions.get('window').height;
+      const screenH = Dimensions.get('screen').height;
+      const screenY = Number(e?.endCoordinates?.screenY);
+      const kbH = Math.max(0, Number(e?.endCoordinates?.height) || 0);
+      const overlap = Number.isFinite(screenY)
+        ? Math.max(0, Math.round(winH - screenY))
+        : 0;
+      const windowResized = winH < screenH - 100;
+      // Suggestion strip / IME chrome often sits a bit above reported keyboard top.
+      const imeClearance = 52;
+
+      let pad: number;
+      if (windowResized) {
+        pad = Math.max(overlap, imeClearance);
+      } else {
+        pad = Math.max(overlap, kbH) + imeClearance;
+      }
+      setKeyboardPad(pad);
+    };
+
     const showSub = Keyboard.addListener(showEvent, e => {
-      const height = Math.max(0, Number(e?.endCoordinates?.height) || 0);
-      setKeyboardPad(height);
+      setKeyboardOpen(true);
+      applyPad(e);
       scrollToEnd();
+      if (Platform.OS === 'android') {
+        timers.push(
+          setTimeout(() => {
+            applyPad(e);
+            scrollToEnd();
+          }, 80),
+          setTimeout(() => {
+            applyPad(e);
+            scrollToEnd();
+          }, 280),
+        );
+      }
     });
     const hideSub = Keyboard.addListener(hideEvent, () => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+      setKeyboardOpen(false);
       setKeyboardPad(0);
     });
     return () => {
+      timers.forEach(clearTimeout);
       showSub.remove();
       hideSub.remove();
     };
@@ -508,7 +551,7 @@ export function ChatScreen(): React.JSX.Element {
   };
 
   return (
-    <View style={[styles.root, {paddingTop: insets.top}]}>
+    <View style={[styles.root, {paddingTop: insets.top + 8}]}>
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
@@ -636,10 +679,9 @@ export function ChatScreen(): React.JSX.Element {
           style={[
             styles.composer,
             {
-              paddingBottom:
-                keyboardPad > 0
-                  ? keyboardPad + 8
-                  : Math.max(insets.bottom, 10),
+              paddingBottom: keyboardOpen
+                ? Math.max(keyboardPad, 52)
+                : Math.max(insets.bottom, 10),
             },
           ]}>
           <View style={styles.inputBox}>
@@ -762,6 +804,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 8,
+    paddingTop: 6,
     paddingBottom: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E5E7EB',

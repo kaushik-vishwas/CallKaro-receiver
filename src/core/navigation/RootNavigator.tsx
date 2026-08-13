@@ -15,6 +15,7 @@ import {navigationRef} from './navigationRef';
 import {receiverColors} from '@shared/theme';
 import {NotificationsRealtimeBridge} from '@features/notifications';
 import {CallIncomingBridge} from '@features/video-calling';
+import {useOngoingCallNotificationOpen} from '@features/video-calling/hooks/useOngoingCallNotificationOpen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -44,6 +45,8 @@ export function RootNavigator(): React.JSX.Element {
   const entryReady = useAppSelector(state => state.authentication.entryReady);
   const status = useAppSelector(state => state.authentication.status);
   const [bootstrapped, setBootstrapped] = React.useState(false);
+
+  useOngoingCallNotificationOpen();
 
   useEffect(() => {
     dispatch(loadStoredSession()).finally(() => setBootstrapped(true));

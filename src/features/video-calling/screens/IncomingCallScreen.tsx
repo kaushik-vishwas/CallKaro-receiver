@@ -16,7 +16,6 @@ import {ROUTE_NAMES} from '@app/navigation/routeNames';
 import {CoinIcon, PhoneIcon} from '@shared/components/icons';
 import {useScreenInsets} from '@shared/hooks';
 import {useTranslation} from '@shared/i18n';
-import {StreamCallStage} from '../components/StreamCallStage';
 import {videoCallingService} from '../services/videoCalling.service';
 import {CallSession} from '../types/videoCalling.types';
 import {
@@ -38,7 +37,6 @@ export function IncomingCallScreen(): React.JSX.Element {
   const [session, setSession] = useState<CallSession | null>(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [livePreview, setLivePreview] = useState(false);
   const [countdown, setCountdown] = useState(AUTO_ACCEPT_SECONDS);
   const acceptingRef = useRef(false);
   const rejectingRef = useRef(false);
@@ -53,7 +51,7 @@ export function IncomingCallScreen(): React.JSX.Element {
     try {
       const call = await videoCallingService.accept(callId);
       stopCallRingtone();
-      // Media may already be joined for camera preview — keep session.
+      // PiP / camera starts on VideoCallScreen after pick-up.
       navigation.replace(ROUTE_NAMES.VIDEO_CALL, {callId: call.id});
     } catch (err) {
       acceptingRef.current = false;
@@ -77,7 +75,6 @@ export function IncomingCallScreen(): React.JSX.Element {
     } catch {
       /* still leave UI */
     } finally {
-      await videoCallingService.leaveMedia().catch(() => undefined);
       if (navigation.canGoBack()) {
         navigation.goBack();
       } else {
@@ -95,13 +92,7 @@ export function IncomingCallScreen(): React.JSX.Element {
           return;
         }
         setSession(call);
-        // Join GetStream early so receiver camera is open while ringing.
-        const media = await videoCallingService.joinMedia(call);
-        if (!active) {
-          return;
-        }
-        setLivePreview(!media.isMock);
-        // Don't start ring if user already accepted/declined during join.
+        // Incoming UI only — camera/PiP starts after pick-up on VideoCallScreen.
         if (!acceptingRef.current && !rejectingRef.current) {
           void startIncomingRingtone();
         }
@@ -145,10 +136,6 @@ export function IncomingCallScreen(): React.JSX.Element {
       active = false;
       unsub?.();
       stopCallRingtone();
-      // Do not leaveMedia here if accepting — VideoCall reuses the session.
-      if (!acceptingRef.current) {
-        videoCallingService.leaveMedia().catch(() => undefined);
-      }
     };
   }, [callId, navigation]);
 
@@ -182,13 +169,8 @@ export function IncomingCallScreen(): React.JSX.Element {
   return (
     <View style={styles.root}>
       <StatusBar barStyle="light-content" />
-      {livePreview ? <StreamCallStage active /> : null}
       <LinearGradient
-        colors={
-          livePreview
-            ? ['rgba(15,23,42,0.35)', 'rgba(15,23,42,0.72)', 'rgba(15,23,42,0.92)']
-            : ['#3B82F6', '#1E3A8A', '#0F172A']
-        }
+        colors={['#3B82F6', '#1E3A8A', '#0F172A']}
         locations={[0, 0.55, 1]}
         style={[
           styles.overlay,

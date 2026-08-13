@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import {getVideoCallProvider} from '../providers/videoCallProvider';
+import {StreamPipLayout} from './StreamPipLayout';
 
 type Props = {
   active: boolean;
@@ -14,7 +15,6 @@ export function StreamCallStage({
   const [mods, setMods] = useState<{
     StreamVideo: React.ComponentType<any>;
     StreamCall: React.ComponentType<any>;
-    CallContent: React.ComponentType<any>;
   } | null>(null);
   const [handles, setHandles] = useState<{
     client: unknown;
@@ -33,7 +33,6 @@ export function StreamCallStage({
       setMods({
         StreamVideo: mod.StreamVideo,
         StreamCall: mod.StreamCall,
-        CallContent: mod.CallContent,
       });
     } catch {
       setMods(null);
@@ -44,6 +43,7 @@ export function StreamCallStage({
       const session = getVideoCallProvider().getStreamSession?.() ?? null;
       if (session?.client && session?.call) {
         setHandles(session);
+        void getVideoCallProvider().setCameraEnabled?.(true);
         return;
       }
       tries += 1;
@@ -76,15 +76,13 @@ export function StreamCallStage({
     );
   }
 
-  const {StreamVideo, StreamCall, CallContent} = mods;
-  const EmptyControls = () => null;
+  const {StreamVideo, StreamCall} = mods;
 
   return (
     <View style={styles.root}>
       <StreamVideo client={handles.client}>
         <StreamCall call={handles.call}>
-          <CallContent CallControls={EmptyControls} />
-          {children}
+          <StreamPipLayout>{children}</StreamPipLayout>
         </StreamCall>
       </StreamVideo>
     </View>

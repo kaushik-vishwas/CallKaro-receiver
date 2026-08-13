@@ -192,7 +192,9 @@ export function MockVideoStage({
   };
 
   return (
-    <View style={[styles.root, liveVideoBehind && styles.rootLive]}>
+    <View
+      style={[styles.root, liveVideoBehind && styles.rootLive]}
+      pointerEvents={liveVideoBehind ? 'box-none' : 'auto'}>
       {liveVideoBehind ? (
         <View style={styles.remote} pointerEvents="none" />
       ) : remoteAvatar ? (
@@ -264,9 +266,8 @@ export function MockVideoStage({
         </View>
       ) : null}
 
-      {liveVideoBehind ? (
-        <View style={styles.selfLivePlaceholder} pointerEvents="none" />
-      ) : (
+      {/* Real self/remote PiP is rendered above this HUD by StreamPipLayout. */}
+      {!liveVideoBehind ? (
         <View style={styles.selfPip}>
           <LinearGradient
             colors={
@@ -281,7 +282,7 @@ export function MockVideoStage({
             </Text>
           </LinearGradient>
         </View>
-      )}
+      ) : null}
 
       <View style={[styles.bottomPanel, {paddingBottom: Math.max(bottomInset, 16)}]}>
         {connected ? (
@@ -478,7 +479,7 @@ const styles = StyleSheet.create({
   },
   timerPill: {
     position: 'absolute',
-    top: 16,
+    top: 28,
     left: 16,
     backgroundColor: 'rgba(0,0,0,0.55)',
     borderRadius: 999,
@@ -494,7 +495,7 @@ const styles = StyleSheet.create({
   },
   moreBtn: {
     position: 'absolute',
-    top: 12,
+    top: 24,
     right: 16,
     width: 40,
     height: 40,
@@ -510,7 +511,7 @@ const styles = StyleSheet.create({
   },
   menu: {
     position: 'absolute',
-    top: 56,
+    top: 68,
     right: 16,
     width: 168,
     backgroundColor: '#FFFFFF',
@@ -571,14 +572,14 @@ const styles = StyleSheet.create({
   },
   selfLivePlaceholder: {
     position: 'absolute',
-    top: 60,
+    top: 72,
     right: 16,
     width: 92,
     height: 128,
   },
   selfPip: {
     position: 'absolute',
-    top: 60,
+    top: 72,
     right: 16,
     width: 92,
     height: 128,

@@ -18,8 +18,8 @@ import {EMPTY_BANK, formatInr, walletColors} from '../constants/walletTheme';
 import {WithdrawalBank} from '../services/wallet.service';
 
 type NavigationProp = NativeStackNavigationProp<Record<string, object | undefined>>;
-type Route = RouteProp<
-  {
+type Route = RouteProp
+  <{
     params: {
       withdrawalId?: string;
       amountInr: number;
@@ -29,6 +29,7 @@ type Route = RouteProp<
       paidAtLabel?: string;
       walletBalanceAfter?: number | null;
       bank?: WithdrawalBank;
+      status?: string;
     };
   },
   'params'
@@ -45,7 +46,10 @@ export function TransferSuccessScreen(): React.JSX.Element {
 
   const amountInr = route.params?.amountInr ?? 0;
   const netInr = route.params?.netInr ?? 0;
-  const utr = route.params?.utr || '—';
+  const status = route.params?.status || 'paid';
+  const underReview =
+    status === 'pending_review' || status === 'approved' || !route.params?.utr;
+  const utr = route.params?.utr || (underReview ? 'Pending' : '—');
   const paidAtLabel = route.params?.paidAtLabel || new Date().toLocaleString('en-IN');
   const bank = {...EMPTY_BANK, ...(route.params?.bank || {})};
   const updatedWallet =
@@ -107,11 +111,14 @@ export function TransferSuccessScreen(): React.JSX.Element {
           <CheckIcon size={34} color={walletColors.white} />
         </View>
         <View style={styles.successPill}>
-          <Text style={styles.successPillText}>Transfer successful</Text>
+          <Text style={styles.successPillText}>
+            {underReview ? 'Under admin review' : 'Transfer successful'}
+          </Text>
         </View>
         <Text style={styles.credited}>
-          Credited to {bank.bankName || 'your bank'}{' '}
-          {bank.accountMasked || ''}
+          {underReview
+            ? `₹${netInr.toLocaleString('en-IN')} will be sent to ${bank.bankName || 'your bank'} ${bank.accountMasked || ''} after approval.`
+            : `Credited to ${bank.bankName || 'your bank'} ${bank.accountMasked || ''}`}
         </Text>
 
         <View style={styles.receipt}>
@@ -121,10 +128,15 @@ export function TransferSuccessScreen(): React.JSX.Element {
             value={`${bank.bankName || 'Bank'} ${bank.accountMasked || ''}`.trim()}
           />
           <Row label="UTR number" value={utr} />
-          <Row label="Date & time" value={paidAtLabel} />
+          <Row
+            label={underReview ? 'Submitted' : 'Date & time'}
+            value={paidAtLabel}
+          />
           <View style={styles.divider} />
           <View style={styles.receiveRow}>
-            <Text style={styles.receiveLabel}>You received</Text>
+            <Text style={styles.receiveLabel}>
+              {underReview ? 'You will receive' : 'You received'}
+            </Text>
             <Text style={styles.receiveValue}>{formatInr(netInr)}</Text>
           </View>
         </View>

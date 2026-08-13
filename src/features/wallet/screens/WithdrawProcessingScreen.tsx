@@ -21,6 +21,7 @@ type Route = RouteProp<
       paidAtLabel?: string;
       walletBalanceAfter?: number | null;
       bank?: WithdrawalBank;
+      status?: string;
     };
   },
   'params'
@@ -38,6 +39,7 @@ export function WithdrawProcessingScreen(): React.JSX.Element {
   const walletBalanceAfter = route.params?.walletBalanceAfter ?? null;
   const bank = route.params?.bank;
   const withdrawalId = route.params?.withdrawalId ?? '';
+  const status = route.params?.status ?? 'pending_review';
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -50,6 +52,7 @@ export function WithdrawProcessingScreen(): React.JSX.Element {
         paidAtLabel,
         walletBalanceAfter,
         bank,
+        status,
       });
     }, 2200);
     return () => clearTimeout(timer);
@@ -60,6 +63,7 @@ export function WithdrawProcessingScreen(): React.JSX.Element {
     navigation,
     netInr,
     paidAtLabel,
+    status,
     utr,
     walletBalanceAfter,
     withdrawalId,
@@ -86,14 +90,16 @@ export function WithdrawProcessingScreen(): React.JSX.Element {
         </View>
 
         <View style={styles.badge}>
-          <Text style={styles.badgeText}>• TRANSFERRING TO BANK</Text>
+          <Text style={styles.badgeText}>
+            {status === 'paid' ? '• TRANSFERRING TO BANK' : '• UNDER REVIEW'}
+          </Text>
         </View>
 
         <Text style={styles.title}>Processing {formatInr(amountInr, 0)}</Text>
         <Text style={styles.sub}>
-          Your withdrawal is being settled to{' '}
-          {bank?.bankName || 'your bank account'}. This usually completes in a
-          few seconds.
+          {status === 'paid'
+            ? `Your withdrawal is being settled to ${bank?.bankName || 'your bank account'}. This usually completes in a few seconds.`
+            : `Your withdrawal was verified and is waiting for admin approval before payout to ${bank?.bankName || 'your bank account'}.`}
         </Text>
       </View>
     </View>

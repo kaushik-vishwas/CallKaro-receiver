@@ -99,10 +99,12 @@ export function WithdrawVerifyScreen(): React.JSX.Element {
         feeInr: withdrawal.feeInr || feeInr,
         netInr: withdrawal.netInr || netInr,
         utr: withdrawal.utr,
-        paidAtLabel: withdrawal.paidAtLabel,
+        paidAtLabel:
+          withdrawal.paidAtLabel || new Date().toLocaleString('en-IN'),
         walletBalanceAfter:
           withdrawal.walletBalanceAfter ?? walletBalance ?? null,
         bank: withdrawal.bank || bank,
+        status: withdrawal.status || 'pending_review',
       });
     } catch (error) {
       Alert.alert(
