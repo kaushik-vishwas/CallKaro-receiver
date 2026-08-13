@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Callkaro Receiver",
+    "slug": "receiver-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "callkaro-receiver",
+    "platforms": ["android", "ios"],
+    "android": {
+      "package": "com.callkaro.receiver",
+      "usesCleartextTraffic": true,
+      "softwareKeyboardLayoutMode": "pan",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "INTERNET"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#7C3AED"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.callkaro.receiver",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Callkaro needs camera access for video calls.",
+        "NSMicrophoneUsageDescription": "Callkaro needs microphone access for video calls.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    }
+  }
+}
