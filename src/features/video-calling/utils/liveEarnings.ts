@@ -3,9 +3,13 @@ import type {CallSession} from '../types/videoCalling.types';
 /** Matches backend defaults: RECEIVER_COINS_PER_VIDEO_MINUTE / COINS_PER_100_INR */
 const RECEIVER_COINS_PER_MINUTE = 800;
 const COINS_PER_100_INR = 2500;
+/** Receiver keeps 40% of gross INR; agent 20% / admin 40%. */
+const RECEIVER_INR_SHARE = 0.4;
 
 export function receiverInrPerMinute(): number {
-  return (RECEIVER_COINS_PER_MINUTE * 100) / COINS_PER_100_INR;
+  return (
+    ((RECEIVER_COINS_PER_MINUTE * 100) / COINS_PER_100_INR) * RECEIVER_INR_SHARE
+  );
 }
 
 /**

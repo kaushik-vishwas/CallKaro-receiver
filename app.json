@@ -24,7 +24,7 @@
         "FOREGROUND_SERVICE_CAMERA"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#7C3AED"
+        "backgroundColor": "#9F2FF7"
       }
     },
     "ios": {
@@ -43,7 +43,7 @@
       [
         "expo-notifications",
         {
-          "color": "#7C3AED",
+          "color": "#9F2FF7",
           "defaultChannel": "ongoing-calls"
         }
       ]

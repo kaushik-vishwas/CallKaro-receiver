@@ -81,7 +81,7 @@ export async function showOngoingCallNotification(opts: {
       ...(Platform.OS === 'android'
         ? {
             channelId: CHANNEL_ID,
-            color: '#7C3AED',
+            color: '#9F2FF7',
           }
         : {}),
     },

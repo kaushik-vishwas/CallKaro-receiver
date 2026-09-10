@@ -13,6 +13,7 @@ export type QueueCaller = {
   status?: string;
   callId?: string | null;
   createdAt?: string;
+  age?: number | null;
 };
 
 type QueueEnvelope = {

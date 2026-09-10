@@ -39,11 +39,17 @@ export function SelectLanguageScreen(): React.JSX.Element {
   };
 
   return (
-    <View style={[styles.root, {paddingTop: insets.top + 24}]}>
+    <View style={[styles.root, {paddingTop: insets.top}]}>
       <View style={styles.content}>
-        <View style={styles.iconWrap}>
-          <LanguageIcon size={28} color={receiverColors.primary} />
-        </View>
+        {/* Icon with gradient circle */}
+        <LinearGradient
+          colors={['#6900A6', '#AD3DE3']}
+          start={{x: 0, y: 0}}
+          end={{x: 1, y: 1}}
+          style={styles.iconCircle}>
+          <LanguageIcon size={64} color={receiverColors.white} />
+        </LinearGradient>
+        
         <Text style={styles.title}>{copy.title}</Text>
         <Text style={styles.subtitle}>{copy.subtitle}</Text>
 
@@ -65,18 +71,19 @@ export function SelectLanguageScreen(): React.JSX.Element {
             );
           })}
         </View>
-      </View>
 
-      <View style={[styles.footer, {paddingBottom: Math.max(insets.bottom, 20)}]}>
-        <Pressable onPress={onContinue}>
-          <LinearGradient
-            colors={[receiverColors.primary, receiverColors.primaryDark]}
-            start={{x: 0, y: 0}}
-            end={{x: 1, y: 0}}
-            style={styles.cta}>
-            <Text style={styles.ctaText}>{copy.continue}</Text>
-          </LinearGradient>
-        </Pressable>
+        {/* Continue button */}
+        <View style={[styles.footer, {paddingBottom: Math.max(insets.bottom, 20)}]}>
+          <Pressable onPress={onContinue}>
+            <LinearGradient
+              colors={[...receiverColors.buttonGradient]}
+              start={{x: 0, y: 0}}
+              end={{x: 1, y: 0}}
+              style={styles.cta}>
+              <Text style={styles.ctaText}>{copy.continue}</Text>
+            </LinearGradient>
+          </Pressable>
+        </View>
       </View>
     </View>
   );
@@ -91,15 +98,23 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 24,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  iconWrap: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: receiverColors.primarySoft,
+  iconCircle: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 18,
+    marginBottom: 20,
+    shadowColor: '#6900A6',
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 8,
   },
   title: {
     fontSize: 26,
@@ -116,6 +131,7 @@ const styles = StyleSheet.create({
   list: {
     width: '100%',
     gap: 12,
+    marginBottom: 28,
   },
   option: {
     flexDirection: 'row',
@@ -129,7 +145,7 @@ const styles = StyleSheet.create({
   },
   optionActive: {
     borderColor: receiverColors.primary,
-    backgroundColor: '#F5F3FF',
+    backgroundColor: '#F8EEFF',
   },
   radio: {
     width: 22,
@@ -158,7 +174,7 @@ const styles = StyleSheet.create({
     color: receiverColors.primaryDark,
   },
   footer: {
-    paddingHorizontal: 24,
+    width: '100%',
   },
   cta: {
     borderRadius: 28,

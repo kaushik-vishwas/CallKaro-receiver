@@ -16,7 +16,7 @@ export const videoCallingService = {
   end: (callId: string, reason?: string) => callsRepository.end(callId, reason),
   heartbeat: (callId: string) => callsRepository.heartbeat(callId),
   getActive: () => callsRepository.getActive(),
-  history: () => callsRepository.history(),
+  history: (limit?: number) => callsRepository.history(limit),
   mapWire: (row: Record<string, unknown>) => callsRepository.mapWire(row),
   async joinMedia(session: CallSession) {
     return joinWithAutoProvider(session);

@@ -24,7 +24,7 @@ function statusStyle(status: string) {
   if (status === 'in_review') {
     return {bg: '#FFEDD5', text: '#C2410C'};
   }
-  return {bg: '#EDE9FE', text: '#6D28D9'};
+  return {bg: '#F3E5FF', text: '#7A1FD0'};
 }
 
 function formatDate(value?: string) {

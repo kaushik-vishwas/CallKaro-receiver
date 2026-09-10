@@ -1,12 +1,8 @@
 import React, {useState} from 'react';
 import {Modal, Pressable, StyleSheet, Text, View} from 'react-native';
-import {
-  BellIcon,
-  CameraIcon,
-  MicIcon,
-} from '@shared/components/icons';
 import {useTranslation} from '@shared/i18n';
 import {receiverColors} from '@shared/theme';
+import {CamIcon, MicIcon, NotIcon} from './ReceiverPermissionIcons';
 
 type PermissionStepId = 'microphone' | 'camera' | 'notifications';
 
@@ -26,7 +22,7 @@ export function ReceiverPermissionOverlay({
     id: PermissionStepId;
     title: string;
     buttonLabel: string;
-    Icon: (props: {size?: number; color?: string}) => React.JSX.Element;
+    Icon: (props: {size?: number}) => React.JSX.Element;
   }> = [
     {
       id: 'microphone',
@@ -38,13 +34,13 @@ export function ReceiverPermissionOverlay({
       id: 'camera',
       title: t('permissions.camera'),
       buttonLabel: t('permissions.allowCamera'),
-      Icon: CameraIcon,
+      Icon: CamIcon,
     },
     {
       id: 'notifications',
       title: t('permissions.notifications'),
       buttonLabel: t('permissions.allowNotifications'),
-      Icon: BellIcon,
+      Icon: NotIcon,
     },
   ];
 
@@ -76,15 +72,7 @@ export function ReceiverPermissionOverlay({
           </Text>
 
           <View style={styles.iconWrap}>
-            <View style={styles.iconGlow} />
-            <View style={styles.iconCircle}>
-              <StepIcon size={36} color={receiverColors.white} />
-            </View>
-            {step.id === 'notifications' ? (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>1</Text>
-              </View>
-            ) : null}
+            <StepIcon size={120} />
           </View>
 
           <Pressable style={styles.button} onPress={onAllow}>
@@ -108,7 +96,7 @@ export function ReceiverPermissionOverlay({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: receiverColors.overlay,
+    backgroundColor: 'rgba(255, 255, 255, 0.92)',
     justifyContent: 'center',
     paddingHorizontal: 24,
   },
@@ -119,6 +107,11 @@ const styles = StyleSheet.create({
     paddingTop: 28,
     paddingBottom: 22,
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 8},
+    shadowOpacity: 0.08,
+    shadowRadius: 20,
+    elevation: 8,
   },
   title: {
     fontSize: 24,
@@ -131,10 +124,10 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: receiverColors.textSecondary,
     textAlign: 'center',
-    marginBottom: 22,
+    marginBottom: 4,
   },
   highlight: {
-    color: '#3B82F6',
+    color: receiverColors.primary,
     fontWeight: '700',
   },
   iconWrap: {
@@ -143,38 +136,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
-  },
-  iconGlow: {
-    position: 'absolute',
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: receiverColors.primarySoft,
-  },
-  iconCircle: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: receiverColors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badge: {
-    position: 'absolute',
-    top: 18,
-    right: 28,
-    minWidth: 22,
-    height: 22,
-    borderRadius: 11,
-    backgroundColor: receiverColors.accentPink,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 5,
-  },
-  badgeText: {
-    color: receiverColors.white,
-    fontSize: 11,
-    fontWeight: '800',
   },
   button: {
     width: '100%',
@@ -198,7 +159,7 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: '#DDD6FE',
+    backgroundColor: '#E5E7EB',
   },
   dotActive: {
     width: 18,

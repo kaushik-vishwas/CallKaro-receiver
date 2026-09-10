@@ -26,14 +26,6 @@ function formatCoins(value: number): string {
   return Math.max(0, Math.round(value)).toLocaleString('en-IN');
 }
 
-function formatInr(value: number): string {
-  const n = Math.max(0, Number(value) || 0);
-  return n.toLocaleString('en-IN', {
-    minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  });
-}
-
 function summarizeGifts(
   gifts: NonNullable<CallSession['gifts']>,
 ): string {
@@ -110,7 +102,7 @@ export function CallRecapScreen(): React.JSX.Element {
     return (
       <View style={[styles.loading, {paddingTop: insets.top}]}>
         <StatusBar barStyle="dark-content" />
-        <ActivityIndicator color="#7C3AED" />
+        <ActivityIndicator color="#9F2FF7" />
       </View>
     );
   }
@@ -118,7 +110,6 @@ export function CallRecapScreen(): React.JSX.Element {
   const talkCoins = Number(session.receiverCoinsCredited || 0);
   const giftCoins = Number(session.giftsCoinsCharged || 0);
   const totalCoins = talkCoins + giftCoins;
-  const earningsInr = Number(session.receiverEarningsInr || 0);
   const durationLabel = formatCallTimer(session.durationSeconds || 0);
   const durationMinutes =
     session.durationSeconds > 0
@@ -155,7 +146,7 @@ export function CallRecapScreen(): React.JSX.Element {
             <Text style={styles.earnCoins}>{formatCoins(totalCoins || talkCoins)}</Text>
           </View>
           <Text style={styles.earnSub}>
-            ≈ ₹{formatInr(earningsInr)} from call with {callerName}
+            from call with {callerName}
           </Text>
         </View>
 
@@ -198,7 +189,7 @@ export function CallRecapScreen(): React.JSX.Element {
 
           <View style={styles.breakdownRow}>
             <View style={[styles.breakdownIcon, styles.giftIconWrap]}>
-              <GiftIcon size={18} color="#7C3AED" />
+              <GiftIcon size={18} color="#9F2FF7" />
             </View>
             <View style={styles.breakdownBody}>
               <Text style={styles.breakdownTitle}>Gifts received</Text>
@@ -243,7 +234,7 @@ const styles = StyleSheet.create({
     color: '#111827',
   },
   earnCard: {
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#9F2FF7',
     borderRadius: 20,
     paddingHorizontal: 20,
     paddingVertical: 22,
@@ -301,7 +292,7 @@ const styles = StyleSheet.create({
   avatarFallback: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#9F2FF7',
   },
   avatarLetter: {
     color: '#FFF',
@@ -392,7 +383,7 @@ const styles = StyleSheet.create({
     width: '100%',
     minHeight: 54,
     borderRadius: 14,
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#9F2FF7',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

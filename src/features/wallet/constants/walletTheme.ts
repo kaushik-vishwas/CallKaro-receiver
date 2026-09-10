@@ -2,9 +2,9 @@ import {receiverColors} from '@shared/theme';
 
 export const walletColors = {
   ...receiverColors,
-  balanceGradient: ['#8B5CF6', '#6366F1', '#4F46E5'] as const,
+  balanceGradient: ['#C46BFA', '#9F2FF7', '#7A1FD0'] as const,
   pinkBar: '#FF4D8D',
-  purpleBar: '#7C3AED',
+  purpleBar: '#9F2FF7',
   yellowBar: '#F5C518',
   income: '#16A34A',
   incomeSoft: '#DCFCE7',
@@ -15,7 +15,7 @@ export const walletColors = {
   secureGold: '#D4A017',
   secureBg: '#FFF6D6',
   warning: '#DC2626',
-  processingBg: '#F5F3FF',
+  processingBg: '#F8EEFF',
 } as const;
 
 export type WalletTransaction = {
@@ -24,6 +24,7 @@ export type WalletTransaction = {
   title: string;
   when: string;
   amountInr: number;
+  amountCoins?: number;
   status: string;
 };
 

@@ -30,7 +30,7 @@ export function RankImprovementScreen(): React.JSX.Element {
   const load = useCallback(async () => {
     try {
       const data = await leaderboardService.getRankTips();
-      setTips(data.tips);
+      setTips(data.tips?.length ? data.tips : RANK_TIPS_FALLBACK);
       setCurrentRank(data.currentRank);
       setLevel(data.level || 1);
     } catch {
@@ -118,15 +118,15 @@ const styles = StyleSheet.create({
   },
   statusCard: {
     marginTop: 8,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: '#FFB6D0',
     backgroundColor: '#fff',
-    paddingVertical: 22,
+    paddingVertical: 24,
     paddingHorizontal: 16,
     alignItems: 'center',
     marginBottom: 22,
-    shadowColor: '#111827',
+    shadowColor: '#FF2D78',
     shadowOpacity: 0.06,
     shadowRadius: 12,
     shadowOffset: {width: 0, height: 4},

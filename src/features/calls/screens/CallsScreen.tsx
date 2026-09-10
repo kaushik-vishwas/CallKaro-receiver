@@ -81,7 +81,7 @@ function CallRow({
         </View>
         <View style={styles.metaRow}>
           <Text style={styles.metaText}>
-            ₹{Math.round((item.coins || 0) * (100 / 2500)).toLocaleString('en-IN')}
+            {Math.round(item.coins || 0).toLocaleString('en-IN')} coins
           </Text>
           <ClockIcon size={13} color={callsColors.purple} />
           <Text style={styles.metaText}>{item.durationMins} mins</Text>

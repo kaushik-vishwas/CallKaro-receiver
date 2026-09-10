@@ -43,6 +43,8 @@ async function request<T>(
   const headers: Record<string, string> = {
     Accept: 'application/json',
     'Content-Type': 'application/json',
+    'Cache-Control': 'no-cache',
+    Pragma: 'no-cache',
     ...(cfg?.headers as Record<string, string> | undefined),
   };
 
@@ -65,6 +67,7 @@ async function request<T>(
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
+      cache: 'no-store',
     });
 
     const text = await response.text();

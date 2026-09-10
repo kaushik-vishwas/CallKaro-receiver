@@ -67,7 +67,7 @@ export const callsColors = {
   text: '#111827',
   muted: '#9CA3AF',
   searchBg: '#F3F4F6',
-  purple: '#7C3AED',
+  purple: '#9F2FF7',
   pink: '#FF2D78',
   vipBg: '#F5C542',
   vipText: '#7A5A00',

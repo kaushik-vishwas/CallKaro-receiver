@@ -3,8 +3,30 @@ import {CallSession} from '../types/videoCalling.types';
 
 type Envelope<T> = T & {data?: T};
 
-function unwrap<T extends Record<string, unknown>>(payload: Envelope<T>): T {
+function unwrap<T extends Record<string, unknown>>(
+  payload: Envelope<T> | null | undefined,
+): T {
+  if (!payload || typeof payload !== 'object') {
+    return {} as T;
+  }
   return (payload.data ?? payload) as T;
+}
+
+function extractCalls(
+  payload: Record<string, unknown>,
+): Record<string, unknown>[] {
+  const nested = payload.calls;
+  if (Array.isArray(nested)) {
+    return nested as Record<string, unknown>[];
+  }
+  const fromData = payload.data;
+  if (fromData && typeof fromData === 'object') {
+    const rows = (fromData as {calls?: unknown}).calls;
+    if (Array.isArray(rows)) {
+      return rows as Record<string, unknown>[];
+    }
+  }
+  return [];
 }
 
 function mapCall(row: Record<string, unknown>): CallSession {
@@ -117,13 +139,19 @@ export const callsRepository = {
     return mapCall(row);
   },
 
-  async history(): Promise<CallSession[]> {
+  async history(limit = 50): Promise<CallSession[]> {
     const {data} = await apiClient.get<Envelope<{calls: unknown[]}>>(
       '/calls/history',
+      {params: {limit}},
     );
     const payload = unwrap(data);
-    const rows = (payload.calls as Record<string, unknown>[]) || [];
-    return rows.map(mapCall);
+    const rows = extractCalls(
+      (data && typeof data === 'object' ? data : payload) as Record<
+        string,
+        unknown
+      >,
+    );
+    return rows.map(row => mapCall(row));
   },
 
   mapWire(row: Record<string, unknown>): CallSession {

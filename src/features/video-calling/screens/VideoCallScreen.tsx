@@ -13,11 +13,12 @@ import {MainStackParamList} from '@app/navigation/types';
 import {chatService} from '@features/chat/services/chat.service';
 import {useScreenInsets} from '@shared/hooks';
 import {MockVideoStage} from '../components/MockVideoStage';
+import {GiftReceivedOverlay} from '../components/GiftReceivedOverlay';
 import {StreamCallStage} from '../components/StreamCallStage';
 import {getVideoCallProvider} from '../providers/videoCallProvider';
 import {useOngoingCallKeepAlive} from '../hooks/useOngoingCallKeepAlive';
 import {videoCallingService} from '../services/videoCalling.service';
-import {CallSession} from '../types/videoCalling.types';
+import {CallGift, CallSession} from '../types/videoCalling.types';
 import {formatCallTimer} from '../utils/formatCallTimer';
 import {estimateLiveEarningsInr} from '../utils/liveEarnings';
 import {stopCallRingtone} from '../utils/callRingtone';
@@ -45,6 +46,7 @@ export function VideoCallScreen(): React.JSX.Element {
   const [flipped, setFlipped] = useState(false);
   const [loading, setLoading] = useState(true);
   const [liveVideo, setLiveVideo] = useState(false);
+  const [receivedGift, setReceivedGift] = useState<CallGift | null>(null);
   const endingRef = useRef(false);
   const connectedAtRef = useRef<number | null>(null);
   const hadConnectedRef = useRef(false);
@@ -131,12 +133,35 @@ export function VideoCallScreen(): React.JSX.Element {
           'call:connected',
           'call:rejected',
           'call:missed',
+          'call:gift',
         ] as const) {
           const off = await videoCallingService.onEvent(event, (raw: unknown) => {
             if (!active || !raw || typeof raw !== 'object') {
               return;
             }
             const row = raw as Record<string, unknown>;
+            if (event === 'call:gift') {
+              const callRow =
+                (row.call as Record<string, unknown>) ||
+                (row as Record<string, unknown>);
+              if (String(callRow.id || row.id) !== callId) {
+                return;
+              }
+              applySession(videoCallingService.mapWire(callRow));
+              if (row.gift && typeof row.gift === 'object') {
+                const gift = row.gift as Record<string, unknown>;
+                setReceivedGift({
+                  id: String(gift.id || `${Date.now()}`),
+                  giftId: String(gift.giftId || ''),
+                  name: String(gift.name || 'Gift'),
+                  emoji: String(gift.emoji || '🎁'),
+                  category: String(gift.category || ''),
+                  coins: Number(gift.coins || 0),
+                  sentAt: gift.sentAt ? String(gift.sentAt) : undefined,
+                });
+              }
+              return;
+            }
             if (String(row.id) !== callId) {
               return;
             }
@@ -262,7 +287,7 @@ export function VideoCallScreen(): React.JSX.Element {
     return (
       <View style={[styles.loading, {paddingTop: insets.top}]}>
         <StatusBar barStyle="light-content" />
-        <ActivityIndicator color="#3B82F6" size="large" />
+        <ActivityIndicator color="#9F2FF7" size="large" />
       </View>
     );
   }
@@ -311,6 +336,11 @@ export function VideoCallScreen(): React.JSX.Element {
           onSubmitReport={onSubmitReport}
         />
       )}
+
+      <GiftReceivedOverlay
+        gift={receivedGift}
+        onHide={() => setReceivedGift(null)}
+      />
     </View>
   );
 }

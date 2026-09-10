@@ -36,14 +36,15 @@ function getExpoDevHost(): string | null {
 }
 
 function resolveApiBaseUrl(): string {
-  const fromEnv = process.env.EXPO_PUBLIC_API_BASE_URL?.trim();
-  if (fromEnv) {
-    return fromEnv.replace(/\/$/, '');
-  }
-
+  // Prefer Expo's LAN host so API stays in sync when your PC IP changes.
   const expoHost = getExpoDevHost();
   if (expoHost) {
     return `http://${expoHost}:${LOCAL_API_PORT}/api`;
+  }
+
+  const fromEnv = process.env.EXPO_PUBLIC_API_BASE_URL?.trim();
+  if (fromEnv) {
+    return fromEnv.replace(/\/$/, '');
   }
 
   if (Platform.OS === 'android' && !Constants.isDevice) {

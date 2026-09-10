@@ -17,7 +17,6 @@ export const appSlice = createSlice({
   reducers: {
     setLanguage(state, action: PayloadAction<LanguageId>) {
       state.language = action.payload;
-      state.languageSelected = true;
     },
     setLanguageSelected(state, action: PayloadAction<boolean>) {
       state.languageSelected = action.payload;

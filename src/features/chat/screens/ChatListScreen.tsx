@@ -17,7 +17,7 @@ import {useTranslation} from '@shared/i18n';
 import {ChatPreview} from '../constants/chatData';
 import {chatService} from '../services/chat.service';
 
-const purple = '#7C3AED';
+const purple = '#9F2FF7';
 const text = '#111827';
 const muted = '#9CA3AF';
 const bg = '#F5F5F7';

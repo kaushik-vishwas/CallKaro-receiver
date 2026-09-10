@@ -77,7 +77,7 @@ export function SettingsIcon({size = 22, color = '#111827'}: IconProps) {
   );
 }
 
-export function LockIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function LockIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={5} y={11} width={14} height={10} rx={2} stroke={color} strokeWidth={1.8} />
@@ -91,7 +91,7 @@ export function LockIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function BellIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function BellIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -110,7 +110,7 @@ export function BellIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function LanguageIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function LanguageIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={12} cy={12} r={9} stroke={color} strokeWidth={1.8} />
@@ -124,7 +124,7 @@ export function LanguageIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function HelpIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function HelpIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={12} cy={12} r={9} stroke={color} strokeWidth={1.8} />
@@ -139,7 +139,7 @@ export function HelpIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function HeadsetIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function HeadsetIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -155,7 +155,7 @@ export function HeadsetIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function TrashIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function TrashIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path d="M4 7H20" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
@@ -308,7 +308,7 @@ export function HeartIcon({size = 14, color = '#BE185D'}: IconProps) {
   );
 }
 
-export function MedalIcon({size = 18, color = '#7C3AED'}: IconProps) {
+export function MedalIcon({size = 18, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={12} cy={14} r={5.5} stroke={color} strokeWidth={1.8} />
@@ -322,7 +322,7 @@ export function MedalIcon({size = 18, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function ArrowDownIcon({size = 16, color = '#7C3AED'}: IconProps) {
+export function ArrowDownIcon({size = 16, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -350,7 +350,7 @@ export function ArrowUpIcon({size = 16, color = '#BE185D'}: IconProps) {
   );
 }
 
-export function TransferIcon({size = 16, color = '#7C3AED'}: IconProps) {
+export function TransferIcon({size = 16, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -371,7 +371,44 @@ export function TransferIcon({size = 16, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function UserIcon({size = 18, color = '#7C3AED'}: IconProps) {
+/** Clock with circular arrow — profile Transactions button */
+export function TransactionHistoryIcon({
+  size = 16,
+  color = '#9F2FF7',
+}: IconProps) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Circle cx={12} cy={12} r={8} stroke={color} strokeWidth={1.8} />
+      <Path
+        d="M12 8V12L14.5 14.5"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M17.5 6.5A8 8 0 0 0 12 4"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+      />
+      <Path
+        d="M17.5 6.5H14.8"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+      />
+      <Path
+        d="M17.5 6.5V9.2"
+        stroke={color}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+      />
+    </Svg>
+  );
+}
+
+export function UserIcon({size = 18, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={12} cy={8} r={4} stroke={color} strokeWidth={1.8} />
@@ -415,7 +452,7 @@ export function GalleryIcon({size = 18, color = '#111827'}: IconProps) {
   );
 }
 
-export function MailIcon({size = 18, color = '#7C3AED'}: IconProps) {
+export function MailIcon({size = 18, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={3} y={5} width={18} height={14} rx={2} stroke={color} strokeWidth={1.8} />
@@ -430,7 +467,7 @@ export function MailIcon({size = 18, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function ScaleIcon({size = 18, color = '#7C3AED'}: IconProps) {
+export function ScaleIcon({size = 18, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path d="M12 3V21" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
@@ -486,7 +523,7 @@ export function RefreshIcon({size = 18, color = '#FFFFFF'}: IconProps) {
   );
 }
 
-export function ShieldIcon({size = 28, color = '#7C3AED'}: IconProps) {
+export function ShieldIcon({size = 28, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -506,7 +543,7 @@ export function ShieldIcon({size = 28, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function BankIcon({size = 22, color = '#7C3AED'}: IconProps) {
+export function BankIcon({size = 22, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path d="M3 10L12 4L21 10" stroke={color} strokeWidth={1.8} strokeLinejoin="round" />
@@ -630,7 +667,7 @@ export function ChatIcon({size = 22, color = '#111827'}: IconProps) {
   );
 }
 
-export function ClockIcon({size = 22, color = '#7C3AED'}: IconProps) {
+export function ClockIcon({size = 22, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={12} cy={12} r={8} stroke={color} strokeWidth={1.8} />
@@ -653,7 +690,7 @@ export function BoltIcon({size = 20, color = '#FFFFFF'}: IconProps) {
   );
 }
 
-export function MicIcon({size = 28, color = '#7C3AED'}: IconProps) {
+export function MicIcon({size = 28, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={9} y={3} width={6} height={11} rx={3} stroke={color} strokeWidth={1.8} />
@@ -718,7 +755,7 @@ export function EmojiIcon({size = 22, color = '#9CA3AF'}: IconProps) {
   );
 }
 
-export function DoubleCheckIcon({size = 16, color = '#3B82F6'}: IconProps) {
+export function DoubleCheckIcon({size = 16, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
@@ -761,11 +798,17 @@ export function PurseIcon({size = 24, color = '#5B3A00'}: IconProps) {
 export function VerifiedBadgeIcon({size = 20}: {size?: number}) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Circle cx={12} cy={12} r={10} fill="#E8B923" />
       <Path
-        d="M8 12.5L10.8 15.2L16 9.5"
-        stroke="#1A1200"
-        strokeWidth={2}
+        d="M12 2L14.87 5.07L19.07 4.93L16.83 10.17L21.07 12L16.83 13.83L19.07 19.07L14.87 16.93L12 22L9.13 16.93L4.93 19.07L7.17 13.83L2.93 12L7.17 10.17L4.93 4.93L9.13 5.07L12 2Z"
+        fill="#F0B429"
+        stroke="#D49A25"
+        strokeWidth={0.6}
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M8.5 12.25L11.1 14.85L15.5 9.45"
+        stroke="#FFFFFF"
+        strokeWidth={2.1}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -803,7 +846,7 @@ export function TicketIcon({size = 22, color = '#16A34A'}: IconProps) {
   );
 }
 
-export function CopyIcon({size = 16, color = '#7C3AED'}: IconProps) {
+export function CopyIcon({size = 16, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={8} y={8} width={12} height={12} rx={2} stroke={color} strokeWidth={1.8} />
@@ -817,7 +860,7 @@ export function CopyIcon({size = 16, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function GiftIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function GiftIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={4} y={10} width={16} height={10} rx={2} stroke={color} strokeWidth={1.8} />
@@ -839,7 +882,7 @@ export function GiftIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function ShareIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function ShareIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={18} cy={5} r={2.5} stroke={color} strokeWidth={1.8} />
@@ -851,7 +894,7 @@ export function ShareIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function UsersIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function UsersIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={9} cy={8} r={3} stroke={color} strokeWidth={1.8} />
@@ -872,7 +915,7 @@ export function UsersIcon({size = 20, color = '#7C3AED'}: IconProps) {
   );
 }
 
-export function MoneyBagIcon({size = 20, color = '#7C3AED'}: IconProps) {
+export function MoneyBagIcon({size = 20, color = '#9F2FF7'}: IconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={3} y={6} width={18} height={12} rx={2} stroke={color} strokeWidth={1.8} />

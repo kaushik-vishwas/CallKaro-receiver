@@ -30,7 +30,7 @@ import {
   REFERRAL_REWARD_COINS,
 } from '../constants/referralData';
 
-const purple = '#7C3AED';
+const purple = '#9F2FF7';
 const pink = '#FF2D78';
 const text = '#111827';
 const muted = '#9CA3AF';

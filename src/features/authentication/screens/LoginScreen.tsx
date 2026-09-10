@@ -18,11 +18,12 @@ import {
   loginReceiver,
 } from '../store/authentication.slice';
 import {AuthHeroForm} from '../components/AuthHeroForm';
-import {receiverColors} from '@shared/theme';
 import {EyeIcon, EyeOffIcon, LockIcon, MailIcon} from '@shared/components/icons';
 import {useTranslation} from '@shared/i18n';
 
-type NavigationProp = NativeStackNavigationProp<Record<string, object | undefined>>;
+type NavigationProp = NativeStackNavigationProp<
+  Record<string, object | undefined>
+>;
 
 /**
  * Android often emits an empty onChangeText when a secure field blurs
@@ -112,28 +113,28 @@ export function LoginScreen(): React.JSX.Element {
       footer={
         <Pressable onPress={onProceed} disabled={loading}>
           <LinearGradient
-            colors={[receiverColors.primary, receiverColors.primaryDark]}
+            colors={['#9F2FF7', '#B44AFF']}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 0}}
             style={styles.cta}>
             {loading ? (
-              <ActivityIndicator color={receiverColors.white} />
+              <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.ctaText}>{t('login.proceed')}  →</Text>
+              <Text style={styles.ctaText}>{t('login.proceed')}</Text>
             )}
           </LinearGradient>
         </Pressable>
       }>
-      <View>
+      <View style={styles.field}>
         <Text style={styles.label}>
           {t('login.email')} <Text style={styles.req}>*</Text>
         </Text>
         <View style={styles.inputRow}>
-          <MailIcon size={18} color={receiverColors.primary} />
+          <MailIcon size={18} color="#9F2FF7" />
           <TextInput
             style={styles.input}
             placeholder="creator@gmail.com"
-            placeholderTextColor={receiverColors.textMuted}
+            placeholderTextColor="#9CA3AF"
             autoCapitalize="none"
             autoCorrect={false}
             keyboardType="email-address"
@@ -146,16 +147,16 @@ export function LoginScreen(): React.JSX.Element {
         </View>
       </View>
 
-      <View>
+      <View style={styles.field}>
         <Text style={styles.label}>
           {t('login.password')} <Text style={styles.req}>*</Text>
         </Text>
         <View style={styles.inputRow}>
-          <LockIcon size={18} color={receiverColors.primary} />
+          <LockIcon size={18} color="#9F2FF7" />
           <TextInput
             style={styles.input}
             placeholder="At least 8 characters"
-            placeholderTextColor={receiverColors.textMuted}
+            placeholderTextColor="#9CA3AF"
             secureTextEntry={!showPassword}
             autoCapitalize="none"
             autoCorrect={false}
@@ -163,17 +164,21 @@ export function LoginScreen(): React.JSX.Element {
             autoComplete="password"
             value={password}
             editable={!loading}
-            onChangeText={text => commitFieldText(text, passwordRef, setPassword)}
+            onChangeText={text =>
+              commitFieldText(text, passwordRef, setPassword)
+            }
           />
           <Pressable
             onPress={() => setShowPassword(prev => !prev)}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
+            accessibilityLabel={
+              showPassword ? 'Hide password' : 'Show password'
+            }>
             {showPassword ? (
-              <EyeOffIcon size={20} color={receiverColors.textMuted} />
+              <EyeOffIcon size={20} color="#9CA3AF" />
             ) : (
-              <EyeIcon size={20} color={receiverColors.textMuted} />
+              <EyeIcon size={20} color="#9CA3AF" />
             )}
           </Pressable>
         </View>
@@ -185,29 +190,42 @@ export function LoginScreen(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
+  field: {
+    width: '100%',
+  },
   label: {
     fontSize: 13,
     fontWeight: '600',
-    color: receiverColors.text,
+    color: '#374151',
     marginBottom: 8,
   },
   req: {
-    color: receiverColors.primary,
+    color: '#9F2FF7',
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: receiverColors.inputBorder,
-    borderRadius: 14,
-    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    borderRadius: 12,
+    paddingHorizontal: 14,
     minHeight: 52,
-    gap: 8,
+    gap: 10,
+    backgroundColor: '#FFFFFF',
+    // Shadow properties
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 3,
   },
   input: {
     flex: 1,
     fontSize: 15,
-    color: receiverColors.text,
+    color: '#111827',
     paddingVertical: 12,
   },
   error: {
@@ -221,7 +239,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ctaText: {
-    color: receiverColors.white,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },

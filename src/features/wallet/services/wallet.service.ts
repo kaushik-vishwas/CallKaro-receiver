@@ -10,13 +10,16 @@ export type WalletBreakdownItem = {
   id: string;
   label: string;
   amountInr: number;
+  amountCoins?: number;
   color: string;
   ratio: number;
 };
 
 export type WalletSummary = {
   balanceInr: number;
+  balanceCoins?: number;
   pendingEarnings: number;
+  pendingCoins?: number;
   minBalanceInr: number;
   minWithdrawInr: number;
   maxWithdrawable: number;

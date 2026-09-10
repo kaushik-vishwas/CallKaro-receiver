@@ -18,21 +18,22 @@ import {EMPTY_BANK, formatInr, walletColors} from '../constants/walletTheme';
 import {WithdrawalBank} from '../services/wallet.service';
 
 type NavigationProp = NativeStackNavigationProp<Record<string, object | undefined>>;
-type Route = RouteProp
-  <{
-    params: {
-      withdrawalId?: string;
-      amountInr: number;
-      feeInr?: number;
-      netInr: number;
-      utr?: string;
-      paidAtLabel?: string;
-      walletBalanceAfter?: number | null;
-      bank?: WithdrawalBank;
-      status?: string;
-    };
-  },
-  'params'
+
+type TransferSuccessParams = {
+  withdrawalId?: string;
+  amountInr: number;
+  feeInr?: number;
+  netInr: number;
+  utr?: string;
+  paidAtLabel?: string;
+  walletBalanceAfter?: number | null;
+  bank?: WithdrawalBank;
+  status?: string;
+};
+
+type Route = RouteProp<
+  {TransferSuccess: TransferSuccessParams},
+  'TransferSuccess'
 >;
 
 export function TransferSuccessScreen(): React.JSX.Element {

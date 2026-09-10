@@ -27,7 +27,7 @@ import {
 } from '../services/leaderboard.service';
 
 const accent = '#FF2D78';
-const purple = '#7C3AED';
+const purple = '#9F2FF7';
 
 function Avatar({
   uri,
@@ -78,7 +78,7 @@ function PodiumSlot({
   place: 1 | 2 | 3;
 }) {
   const heights = {1: 88, 2: 64, 3: 52};
-  const colors = {1: '#F5C542', 2: '#C4B5FD', 3: '#D6A574'};
+  const colors = {1: '#F5C542', 2: '#D9A8FC', 3: '#D6A574'};
   const avatarSize = place === 1 ? 72 : 58;
 
   return (
@@ -150,8 +150,8 @@ export function LeaderboardScreen(): React.JSX.Element {
   const third = board?.podium?.[2];
   const list = (board?.entries || []).filter(e => e.rank > 3);
   const me = board?.me;
-  const previousRank = board?.previousRank ?? 7;
-  const currentRank = board?.currentRank ?? me?.rank ?? 4;
+  const previousRank = board?.previousRank ?? null;
+  const currentRank = board?.currentRank ?? me?.rank ?? null;
 
   return (
     <View style={[styles.root, {paddingTop: insets.top}]}>
@@ -187,7 +187,7 @@ export function LeaderboardScreen(): React.JSX.Element {
           }}>
           <Pressable onPress={goVipEligibility}>
             <LinearGradient
-              colors={['#A855F7', '#EC4899']}
+              colors={['#9F2FF7', '#EC4899']}
               start={{x: 0, y: 0}}
               end={{x: 1, y: 0}}
               style={styles.moveCard}>
@@ -195,10 +195,21 @@ export function LeaderboardScreen(): React.JSX.Element {
                 <TrophyIcon size={20} color="#fff" />
               </View>
               <View style={styles.moveCopy}>
-                <Text style={styles.moveEyebrow}>YOU MOVED UP</Text>
-                <Text style={styles.moveTitle}>
-                  Rank #{previousRank} → #{currentRank}
-                </Text>
+                {board?.movedUp && previousRank != null ? (
+                  <>
+                    <Text style={styles.moveEyebrow}>YOU MOVED UP</Text>
+                    <Text style={styles.moveTitle}>
+                      Rank #{previousRank} → #{currentRank}
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Text style={styles.moveEyebrow}>YOUR RANK</Text>
+                    <Text style={styles.moveTitle}>
+                      Rank #{currentRank ?? '—'}
+                    </Text>
+                  </>
+                )}
               </View>
             </LinearGradient>
           </Pressable>
@@ -209,37 +220,39 @@ export function LeaderboardScreen(): React.JSX.Element {
             <PodiumSlot entry={third} place={3} />
           </View>
 
-          {me ? (
-            <View style={styles.youCard}>
-              <Text style={styles.youRank}>#{me.rank}</Text>
-              <Avatar uri={me.avatarUrl} size={40} borderColor={accent} />
-              <Text style={styles.youName} numberOfLines={1}>
-                {me.name} - You
-              </Text>
-              <Text style={styles.youPoints}>{me.points}</Text>
-            </View>
-          ) : null}
-
-          {list.map(entry => {
-            const isYou = entry.id === me?.id;
-            return (
-              <View
-                key={entry.id}
-                style={[styles.row, isYou && styles.rowYou]}>
-                <Text style={styles.rowRank}>#{entry.rank}</Text>
-                <Avatar
-                  uri={entry.avatarUrl}
-                  size={36}
-                  borderColor={isYou ? accent : undefined}
-                />
-                <Text style={styles.rowName} numberOfLines={1}>
-                  {entry.name}
-                  {isYou ? ' - You' : ''}
+          <View style={styles.listCard}>
+            {me ? (
+              <View style={styles.youCard}>
+                <Text style={styles.youRank}>#{me.rank}</Text>
+                <Avatar uri={me.avatarUrl} size={40} borderColor={accent} />
+                <Text style={styles.youName} numberOfLines={1}>
+                  {me.name} · You
                 </Text>
-                <Text style={styles.rowPoints}>{entry.points}</Text>
+                <Text style={styles.youPoints}>{me.points}</Text>
               </View>
-            );
-          })}
+            ) : null}
+
+            {list.map(entry => {
+              const isYou = entry.id === me?.id;
+              return (
+                <View
+                  key={entry.id}
+                  style={[styles.row, isYou && styles.rowYou]}>
+                  <Text style={styles.rowRank}>#{entry.rank}</Text>
+                  <Avatar
+                    uri={entry.avatarUrl}
+                    size={36}
+                    borderColor={isYou ? accent : undefined}
+                  />
+                  <Text style={styles.rowName} numberOfLines={1}>
+                    {entry.name}
+                    {isYou ? ' · You' : ''}
+                  </Text>
+                  <Text style={styles.rowPoints}>{entry.points}</Text>
+                </View>
+              );
+            })}
+          </View>
 
           <Pressable style={styles.guidelinesBanner} onPress={goGuidelines}>
             <Text style={styles.footerLabel}>How to Improve your Rank</Text>
@@ -349,27 +362,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#FFE4F0',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: accent,
     paddingHorizontal: 12,
     paddingVertical: 12,
-    marginBottom: 12,
+    marginBottom: 4,
   },
   youRank: {fontSize: 14, fontWeight: '800', color: accent, width: 36},
-  youName: {flex: 1, fontSize: 14, fontWeight: '800', color: '#111827'},
+  youName: {flex: 1, fontSize: 14, fontWeight: '800', color: accent},
   youPoints: {fontSize: 13, fontWeight: '700', color: purple},
+  listCard: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+    paddingTop: 8,
+    paddingBottom: 4,
+    marginHorizontal: -4,
+    paddingHorizontal: 4,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    paddingVertical: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: '#E5E7EB',
   },
   rowYou: {
     backgroundColor: '#FFF1F7',
-    marginHorizontal: -8,
-    paddingHorizontal: 8,
     borderRadius: 12,
     borderBottomWidth: 0,
   },

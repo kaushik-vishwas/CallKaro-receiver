@@ -21,6 +21,7 @@ import {
   AnalyticsPayload,
   AnalyticsRange,
 } from '../services/analytics.service';
+import {formatCoins, inrToCoins} from '@shared/utils/money';
 
 const bg = '#F5F5F7';
 const card = '#FFFFFF';
@@ -28,7 +29,7 @@ const text = '#111827';
 const muted = '#9CA3AF';
 const meta = '#6B7280';
 const accent = '#FF2D78';
-const purple = '#7C3AED';
+const purple = '#9F2FF7';
 const barIdle = '#E8E8ED';
 
 const RANGE_CHIPS: Array<{key: AnalyticsRange; label: string}> = [
@@ -36,12 +37,6 @@ const RANGE_CHIPS: Array<{key: AnalyticsRange; label: string}> = [
   {key: '1m', label: '1M'},
   {key: '3m', label: '3M'},
 ];
-
-function formatInr(amount: number): string {
-  return `₹${Math.max(0, amount).toLocaleString('en-IN', {
-    maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-  })}`;
-}
 
 export function AnalyticsScreen(): React.JSX.Element {
   const navigation = useNavigation();
@@ -86,8 +81,8 @@ export function AnalyticsScreen(): React.JSX.Element {
     return peak > 0 ? peak : 1;
   }, [series]);
 
-  const totalLabel = formatInr(data?.totalEarningsInr || 0);
-  const metaLabel = `${formatInr(data?.totalEarningsInr || 0)} · ${
+  const totalLabel = formatCoins(inrToCoins(data?.totalEarningsInr || 0));
+  const metaLabel = `${formatCoins(inrToCoins(data?.totalEarningsInr || 0))} · ${
     data?.totalCalls || 0
   } calls`;
 
@@ -185,7 +180,7 @@ export function AnalyticsScreen(): React.JSX.Element {
                       <View key={point.key || point.label} style={styles.barCol}>
                         {point.isPeak && point.earningsInr > 0 ? (
                           <Text style={styles.peakValue}>
-                            {formatInr(point.earningsInr)}
+                            {formatCoins(inrToCoins(point.earningsInr))}
                           </Text>
                         ) : (
                           <View style={styles.peakValueSpacer} />

@@ -9,7 +9,7 @@ type Props = {
 
 /**
  * WhatsApp-style video layout:
- * - While alone / calling: local camera in the small box
+ * - While alone (e.g. right after accept): local camera full screen
  * - With remote: full screen = remote, small box = self
  * - Tap small box: swap (full = self, small = other)
  * Children (HUD) render between fullscreen and PiP so the small box stays tappable.
@@ -86,8 +86,8 @@ function StreamPipLayoutInner({
   const {fullParticipant, pipParticipant, canSwap} = useMemo(() => {
     if (!remoteParticipant) {
       return {
-        fullParticipant: null as any,
-        pipParticipant: localParticipant || null,
+        fullParticipant: localParticipant || null,
+        pipParticipant: null,
         canSwap: false,
       };
     }

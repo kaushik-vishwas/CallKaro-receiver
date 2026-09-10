@@ -35,7 +35,7 @@ import {
   ReceiverChatMessage,
 } from '../services/chat.service';
 
-const purple = '#7C3AED';
+const purple = '#9F2FF7';
 const pink = '#FF2D78';
 const sentBg = '#F3E8FF';
 const recvBg = '#F3F4F6';
@@ -667,7 +667,7 @@ export function ChatScreen(): React.JSX.Element {
                   ]}>
                   <Text style={styles.timeText}>{item.time}</Text>
                   {item.fromMe ? (
-                    <DoubleCheckIcon size={14} color="#3B82F6" />
+                    <DoubleCheckIcon size={14} color="#9F2FF7" />
                   ) : null}
                 </View>
               </View>

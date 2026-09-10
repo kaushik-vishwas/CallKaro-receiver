@@ -147,11 +147,13 @@ export function SettingsScreen(): React.JSX.Element {
         </View>
 
         <Pressable onPress={onLogout} style={[styles.card, styles.logoutCard]}>
-          <View style={styles.rowLeft}>
-            <LogoutIcon size={20} color={settingsColors.logout} />
-            <Text style={[styles.rowLabel, styles.logoutText]}>
-              {t('settings.logout')}
-            </Text>
+          <View style={styles.logoutRow}>
+            <View style={styles.rowLeft}>
+              <LogoutIcon size={20} color={settingsColors.logout} />
+              <Text style={[styles.rowLabel, styles.logoutText]}>
+                {t('settings.logout')}
+              </Text>
+            </View>
           </View>
         </Pressable>
 
@@ -212,7 +214,13 @@ const styles = StyleSheet.create({
   },
   logoutCard: {
     marginTop: 14,
-    paddingVertical: 4,
+  },
+  logoutRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    minHeight: 56,
   },
   logoutText: {
     color: settingsColors.logout,

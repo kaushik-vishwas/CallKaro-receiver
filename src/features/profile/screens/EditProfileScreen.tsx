@@ -318,7 +318,7 @@ export function EditProfileScreen(): React.JSX.Element {
             disabled={saving || uploading}
             style={styles.updateWrap}>
             <LinearGradient
-              colors={[...profileColors.gradient]}
+              colors={[...profileColors.buttonGradient]}
               start={{x: 0, y: 0}}
               end={{x: 1, y: 0}}
               style={styles.updateBtn}>

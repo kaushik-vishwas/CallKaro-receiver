@@ -170,7 +170,7 @@ export function IncomingCallScreen(): React.JSX.Element {
     <View style={styles.root}>
       <StatusBar barStyle="light-content" />
       <LinearGradient
-        colors={['#3B82F6', '#1E3A8A', '#0F172A']}
+        colors={['#9F2FF7', '#5C1499', '#0F172A']}
         locations={[0, 0.55, 1]}
         style={[
           styles.overlay,
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
   avatarFallback: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#9F2FF7',
   },
   avatarLetter: {
     color: '#FFF',

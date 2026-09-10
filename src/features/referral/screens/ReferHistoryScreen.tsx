@@ -27,7 +27,7 @@ import {
   ReferralActivity,
 } from '../constants/referralData';
 
-const purple = '#7C3AED';
+const purple = '#9F2FF7';
 const text = '#111827';
 const muted = '#9CA3AF';
 const bg = '#FFF8FB';

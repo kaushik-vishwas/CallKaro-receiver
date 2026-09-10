@@ -7,6 +7,8 @@ export const STORAGE_KEYS = {
   USER_PROFILE: '@receiver/user_profile',
   LANGUAGE: '@receiver/language',
   LANGUAGE_SELECTED: '@receiver/language_selected',
+  /** Bump to re-show Select Language once after onboarding/nav fixes. */
+  ONBOARDING_VERSION: '@receiver/onboarding_version',
   /** Permission walkthrough completed — suffix with `:{userId}`. */
   PERMISSIONS_DONE: '@receiver/permissions_done',
 } as const;

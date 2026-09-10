@@ -4,8 +4,8 @@ export const notificationColors = {
   text: '#111827',
   muted: '#9CA3AF',
   border: '#E5E7EB',
-  primary: '#7C3AED',
-  unread: '#F5F3FF',
+  primary: '#9F2FF7',
+  unread: '#F8EEFF',
   badge: '#EF4444',
 } as const;
 

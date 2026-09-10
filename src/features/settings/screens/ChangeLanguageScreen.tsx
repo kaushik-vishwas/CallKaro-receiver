@@ -68,7 +68,7 @@ export function ChangeLanguageScreen(): React.JSX.Element {
 
         <Pressable onPress={onSave} style={styles.ctaWrap}>
           <LinearGradient
-            colors={[settingsColors.primary, settingsColors.primaryDark]}
+            colors={[...settingsColors.buttonGradient]}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 0}}
             style={styles.cta}>
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   optionActive: {
     borderColor: settingsColors.primary,
-    backgroundColor: '#F5F3FF',
+    backgroundColor: '#F8EEFF',
   },
   radio: {
     width: 22,

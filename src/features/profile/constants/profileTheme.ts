@@ -8,10 +8,11 @@ export const profileColors = {
   textMuted: '#9CA3AF',
   border: '#E5E7EB',
   inputBg: '#F3F4F6',
-  primary: '#7C3AED',
-  primaryDark: '#6D28D9',
-  gradient: ['#C026D3', '#A044FF', '#7C3AED'] as const,
-  walletGradient: ['#D946EF', '#A855F7', '#7C3AED'] as const,
+  primary: '#9F2FF7',
+  primaryDark: '#9F2FF7',
+  buttonGradient: ['#9F2FF7', '#9F2FF7'] as const,
+  gradient: ['#9F2FF7', '#9F2FF7'] as const,
+  walletGradient: ['#C85CFA', '#B03FF9', '#9F2FF7'] as const,
   gold: '#D4A017',
   goldSoft: '#FFF6D6',
   goldBorder: '#E8C547',
@@ -43,3 +44,5 @@ export const ABOUT_MAX_CHARS = 250;
 export function formatInr(amount: number): string {
   return `₹${Math.round(amount || 0).toLocaleString('en-IN')}`;
 }
+
+export {formatCoins, inrToCoins} from '@shared/utils/money';

@@ -4,9 +4,8 @@ import {useAppDispatch} from '@state/types';
 import {completeEntry} from '../store/authentication.slice';
 import {useScreenInsets} from '@shared/hooks';
 import {CheckIcon, StarIcon} from '@shared/components/icons';
-import {receiverColors} from '@shared/theme';
 
-const TRANSITION_MS = 1600;
+const TRANSITION_MS = 1800;
 
 export function AccountTransitionScreen(): React.JSX.Element {
   const dispatch = useAppDispatch();
@@ -38,33 +37,36 @@ export function AccountTransitionScreen(): React.JSX.Element {
       }
     });
 
-    const fallback = setTimeout(finish, TRANSITION_MS + 400);
+    const fallback = setTimeout(finish, TRANSITION_MS + 500);
 
     return () => {
       progress.removeListener(id);
       clearTimeout(fallback);
-      // Do NOT call finish() here — unmount during navigator swaps was
-      // completing entry too early and leaving a blank root screen.
     };
   }, [dispatch, progress]);
 
   const width = progress.interpolate({
     inputRange: [0, 1],
-    outputRange: ['8%', '100%'],
+    outputRange: ['10%', '100%'],
   });
 
   return (
-    <View style={[styles.root, {paddingTop: insets.top}]}>
+    <View
+      style={[
+        styles.root,
+        {paddingTop: insets.top, paddingBottom: insets.bottom},
+      ]}>
+      <View style={styles.glow} pointerEvents="none" />
       <View style={styles.center}>
         <View style={styles.rings}>
           <View style={[styles.ring, styles.ring3]} />
           <View style={[styles.ring, styles.ring2]} />
           <View style={[styles.ring, styles.ring1]} />
           <View style={styles.core}>
-            <StarIcon size={28} color={receiverColors.white} />
+            <StarIcon size={32} color="#FFFFFF" />
           </View>
           <View style={styles.check}>
-            <CheckIcon size={14} color="#5B3A00" />
+            <CheckIcon size={12} color="#FFFFFF" />
           </View>
         </View>
 
@@ -81,72 +83,79 @@ export function AccountTransitionScreen(): React.JSX.Element {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#FAFAFA',
+    backgroundColor: '#FBF7FF',
+  },
+  glow: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(159,47,247,0.04)',
   },
   center: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 32,
+    paddingHorizontal: 40,
   },
   rings: {
-    width: 180,
-    height: 180,
+    width: 210,
+    height: 210,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 28,
+    marginBottom: 36,
   },
   ring: {
     position: 'absolute',
     borderRadius: 999,
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    borderColor: 'rgba(124,58,237,0.35)',
+    borderColor: 'rgba(159,47,247,0.32)',
   },
-  ring1: {width: 110, height: 110},
-  ring2: {width: 140, height: 140},
-  ring3: {width: 170, height: 170},
+  ring1: {width: 120, height: 120},
+  ring2: {width: 156, height: 156},
+  ring3: {width: 192, height: 192},
   core: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: receiverColors.primary,
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    backgroundColor: '#9F2FF7',
     alignItems: 'center',
     justifyContent: 'center',
   },
   check: {
     position: 'absolute',
-    right: 28,
-    top: 28,
+    right: 40,
+    top: 40,
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: receiverColors.success,
+    backgroundColor: '#F5C518',
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
   },
   title: {
     fontSize: 22,
     fontWeight: '800',
-    color: receiverColors.text,
+    color: '#111827',
     textAlign: 'center',
-    marginBottom: 22,
+    marginBottom: 28,
   },
   barTrack: {
-    width: '100%',
+    width: '72%',
     height: 8,
     borderRadius: 999,
-    backgroundColor: '#EDE9FE',
+    backgroundColor: '#EDE4F7',
     overflow: 'hidden',
   },
   barFill: {
     height: '100%',
     borderRadius: 999,
-    backgroundColor: receiverColors.primary,
+    backgroundColor: '#9F2FF7',
   },
   hint: {
-    marginTop: 12,
-    fontSize: 13,
-    color: receiverColors.textMuted,
+    marginTop: 14,
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#9F2FF7',
   },
 });

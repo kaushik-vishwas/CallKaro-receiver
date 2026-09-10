@@ -15,16 +15,17 @@ import {ROUTE_NAMES} from '@app/navigation/routeNames';
 import {useAppDispatch} from '@state/types';
 import {updateReceiverPassword} from '../store/authentication.slice';
 import {AuthHeroForm} from '../components/AuthHeroForm';
-import {receiverColors} from '@shared/theme';
 import {EyeIcon, EyeOffIcon, LockIcon} from '@shared/components/icons';
 
-type NavigationProp = NativeStackNavigationProp<Record<string, object | undefined>>;
+type NavigationProp = NativeStackNavigationProp<
+  Record<string, object | undefined>
+>;
 
 function PasswordInput({
   label,
   value,
   onChangeText,
-  placeholder = '********',
+  placeholder = '**********',
 }: {
   label: string;
   value: string;
@@ -34,16 +35,16 @@ function PasswordInput({
   const [visible, setVisible] = useState(false);
 
   return (
-    <View>
+    <View style={styles.field}>
       <Text style={styles.label}>
         {label} <Text style={styles.req}>*</Text>
       </Text>
       <View style={styles.inputRow}>
-        <LockIcon size={18} color={receiverColors.primary} />
+        <LockIcon size={18} color="#9F2FF7" />
         <TextInput
           style={styles.input}
           placeholder={placeholder}
-          placeholderTextColor={receiverColors.textMuted}
+          placeholderTextColor="#9CA3AF"
           secureTextEntry={!visible}
           autoCapitalize="none"
           autoCorrect={false}
@@ -56,9 +57,9 @@ function PasswordInput({
           accessibilityRole="button"
           accessibilityLabel={visible ? 'Hide password' : 'Show password'}>
           {visible ? (
-            <EyeOffIcon size={20} color={receiverColors.textMuted} />
+            <EyeOffIcon size={20} color="#9CA3AF" />
           ) : (
-            <EyeIcon size={20} color={receiverColors.textMuted} />
+            <EyeIcon size={20} color="#9CA3AF" />
           )}
         </Pressable>
       </View>
@@ -106,16 +107,16 @@ export function UpdatePasswordScreen(): React.JSX.Element {
   return (
     <AuthHeroForm
       title="Update Password"
-      subtitle="For Better Secure."
+      subtitle="For Better Secure"
       footer={
         <Pressable onPress={onUpdate} disabled={loading}>
           <LinearGradient
-            colors={[receiverColors.primary, receiverColors.primaryDark]}
+            colors={['#9F2FF7', '#B44AFF']}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 0}}
-            style={styles.cta}>
+            style={[styles.cta, loading && styles.ctaDisabled]}>
             {loading ? (
-              <ActivityIndicator color={receiverColors.white} />
+              <ActivityIndicator color="#FFFFFF" />
             ) : (
               <Text style={styles.ctaText}>Update Password  →</Text>
             )}
@@ -137,29 +138,41 @@ export function UpdatePasswordScreen(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
+  field: {
+    width: '100%',
+  },
   label: {
     fontSize: 13,
     fontWeight: '600',
-    color: receiverColors.text,
+    color: '#374151',
     marginBottom: 8,
   },
   req: {
-    color: receiverColors.primary,
+    color: '#9F2FF7',
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: receiverColors.inputBorder,
-    borderRadius: 14,
-    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    borderRadius: 12,
+    paddingHorizontal: 14,
     minHeight: 52,
-    gap: 8,
+    gap: 10,
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
+    elevation: 3,
   },
   input: {
     flex: 1,
     fontSize: 15,
-    color: receiverColors.text,
+    color: '#111827',
     paddingVertical: 12,
   },
   cta: {
@@ -168,8 +181,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  ctaDisabled: {
+    opacity: 0.7,
+  },
   ctaText: {
-    color: receiverColors.white,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },

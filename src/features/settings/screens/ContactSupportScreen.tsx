@@ -35,7 +35,7 @@ function statusStyle(status: string) {
   if (status === 'in_review') {
     return {bg: '#FFEDD5', text: '#C2410C'};
   }
-  return {bg: '#EDE9FE', text: '#6D28D9'};
+  return {bg: '#F3E5FF', text: '#7A1FD0'};
 }
 
 function formatDate(value?: string) {
@@ -135,7 +135,7 @@ export function ContactSupportScreen(): React.JSX.Element {
 
         <View style={styles.card}>
           <View style={styles.cardHead}>
-            <View style={[styles.badge, {backgroundColor: '#EDE9FE'}]}>
+            <View style={[styles.badge, {backgroundColor: '#F3E5FF'}]}>
               <PhoneIcon size={18} color={settingsColors.primaryDark} />
             </View>
             <View style={styles.cardCopy}>
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   hero: {
     flexDirection: 'row',
     gap: 12,
-    backgroundColor: '#F5F3FF',
+    backgroundColor: '#F8EEFF',
     borderRadius: 16,
     padding: 14,
     marginBottom: 16,

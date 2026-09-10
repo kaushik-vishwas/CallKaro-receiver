@@ -20,7 +20,7 @@ import {
   QueueCaller,
 } from '../services/callQueue.service';
 
-const purple = '#9D33FF';
+const purple = '#9F2FF7';
 const pink = '#FF2D78';
 const gold = '#F5C518';
 

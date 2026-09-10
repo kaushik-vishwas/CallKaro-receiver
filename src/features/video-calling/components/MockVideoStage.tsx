@@ -23,6 +23,7 @@ import {
   ShieldIcon,
 } from '@shared/components/icons';
 import type {CallParticipant} from '../types/videoCalling.types';
+import {formatCoins, inrToCoins} from '@shared/utils/money';
 
 const REPORT_REASONS = [
   'Spam',
@@ -148,10 +149,7 @@ export function MockVideoStage({
   const [reportBusy, setReportBusy] = useState(false);
   const [reportSuccess, setReportSuccess] = useState(false);
 
-  const earningsLabel = `₹${Math.max(0, earningsInr).toLocaleString('en-IN', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  const earningsLabel = formatCoins(inrToCoins(earningsInr));
 
   const profile = caller || {
     name: remoteName,
@@ -272,8 +270,8 @@ export function MockVideoStage({
           <LinearGradient
             colors={
               cameraFlipped
-                ? ['#7C3AED', '#4C1D95']
-                : ['#3B82F6', '#1E3A8A']
+                ? ['#9F2FF7', '#5C1499']
+                : ['#9F2FF7', '#5C1499']
             }
             style={styles.selfFill}>
             <Text style={styles.selfLabel}>You</Text>
@@ -555,7 +553,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#9F2FF7',
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -50,17 +50,21 @@ function isMissed(session: CallSession): boolean {
 export function mapCallSessionToHistoryItem(
   session: CallSession,
 ): CallHistoryItem {
-  const started = session.startedAt
-    ? new Date(session.startedAt)
+  const when = session.endedAt
+    ? new Date(session.endedAt)
     : session.connectedAt
       ? new Date(session.connectedAt)
-      : session.endedAt
-        ? new Date(session.endedAt)
+      : session.startedAt
+        ? new Date(session.startedAt)
         : new Date();
-  const minutes =
+  const rawMinutes =
     Number(session.billedMinutes) ||
     Math.ceil(Number(session.durationSeconds || 0) / 60) ||
     0;
+  const minutes =
+    !isMissed(session) && rawMinutes === 0 && session.durationSeconds > 0
+      ? 1
+      : rawMinutes;
   const coins =
     Number(session.receiverCoinsCredited) ||
     Number(session.coinsCharged) ||
@@ -76,8 +80,8 @@ export function mapCallSessionToHistoryItem(
     isVip: Boolean(session.caller?.isVip || session.isVipRate),
     coins,
     durationMins: minutes,
-    dayLabel: formatDayLabel(started),
-    timeLabel: formatClock(started),
+    dayLabel: formatDayLabel(when),
+    timeLabel: formatClock(when),
     type: missed ? 'missed' : 'video',
   };
 }

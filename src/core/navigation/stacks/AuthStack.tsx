@@ -1,5 +1,4 @@
-import React, {useEffect, useState} from 'react';
-import {ActivityIndicator, View} from 'react-native';
+import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {ROUTE_NAMES} from '../routeNames';
 import {AuthStackParamList} from '../types';
@@ -10,55 +9,46 @@ import {
   SplashScreen,
   UpdatePasswordScreen,
 } from '@features/authentication/screens';
-import {STORAGE_KEYS, storageService} from '@services/storage';
 import {useAppSelector} from '@state/types';
-import {receiverColors} from '@shared/theme';
+import {GuestAuthEntry, guestAuthStackKey} from '../guestAuthEntry';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
-export function AuthStack(): React.JSX.Element {
+type AuthStackProps = {
+  guestEntry?: GuestAuthEntry;
+};
+
+export function AuthStack({
+  guestEntry = ROUTE_NAMES.SELECT_LANGUAGE,
+}: AuthStackProps): React.JSX.Element {
   const token = useAppSelector(state => state.authentication.token);
   const mustChangePassword = useAppSelector(
     state => state.authentication.mustChangePassword,
   );
-  const [languageReady, setLanguageReady] = useState<boolean | null>(null);
+  const entryReady = useAppSelector(state => state.authentication.entryReady);
 
-  useEffect(() => {
-    storageService.getItem(STORAGE_KEYS.LANGUAGE_SELECTED).then(value => {
-      setLanguageReady(value === '1');
-    });
-  }, []);
+  let initial: keyof AuthStackParamList = guestEntry;
+  let stackKey = guestAuthStackKey(guestEntry);
 
-  if (languageReady === null) {
-    return (
-      <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
-        <ActivityIndicator size="large" color={receiverColors.primary} />
-      </View>
-    );
-  }
-
-  let initial: keyof AuthStackParamList = ROUTE_NAMES.SPLASH;
   if (token && mustChangePassword) {
     initial = ROUTE_NAMES.UPDATE_PASSWORD;
-  } else if (token) {
+    stackKey = 'authed-password';
+  } else if (token && !entryReady) {
     initial = ROUTE_NAMES.ACCOUNT_TRANSITION;
-  } else if (languageReady) {
-    initial = ROUTE_NAMES.LOGIN;
-  } else {
-    initial = ROUTE_NAMES.SELECT_LANGUAGE;
+    stackKey = 'authed-transition';
   }
 
-  // Stable key — remounting this stack after login caused blank screens.
   return (
     <Stack.Navigator
+      key={stackKey}
       screenOptions={{headerShown: false, animation: 'fade'}}
       initialRouteName={initial}>
-      <Stack.Screen name={ROUTE_NAMES.SPLASH} component={SplashScreen} />
       <Stack.Screen
         name={ROUTE_NAMES.SELECT_LANGUAGE}
         component={SelectLanguageScreen}
       />
       <Stack.Screen name={ROUTE_NAMES.LOGIN} component={LoginScreen} />
+      <Stack.Screen name={ROUTE_NAMES.SPLASH} component={SplashScreen} />
       <Stack.Screen
         name={ROUTE_NAMES.UPDATE_PASSWORD}
         component={UpdatePasswordScreen}
