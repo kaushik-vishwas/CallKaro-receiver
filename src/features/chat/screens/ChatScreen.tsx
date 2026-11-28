@@ -1,20 +1,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Dimensions,
-  FlatList,
-  Image,
-  Keyboard,
-  Modal,
-  Platform,
-  Pressable,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Dimensions, FlatList, Image, Keyboard, Modal, Platform, Pressable, StatusBar, StyleSheet, Text, TextInput, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';
 import {MainStackParamList} from '@app/navigation/types';

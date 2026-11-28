@@ -1,5 +1,6 @@
 import React from 'react';
-import {Alert, Linking, Pressable, ScrollView, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Linking, Pressable, ScrollView, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {useNavigation} from '@react-navigation/native';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';
 import {useAppDispatch} from '@state/types';

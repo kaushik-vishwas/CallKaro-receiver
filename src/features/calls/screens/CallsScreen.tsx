@@ -2,7 +2,6 @@ import React, {useCallback, useMemo, useState} from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   Pressable,
   RefreshControl,
   StatusBar,
@@ -19,6 +18,7 @@ import {
   ClockIcon,
   SearchIcon,
 } from '@shared/components/icons';
+import {Avatar} from '@shared/components/Avatar';
 import {useTranslation} from '@shared/i18n';
 import {
   useFloatingTabBarMetrics,
@@ -73,7 +73,7 @@ function CallRow({
 }) {
   return (
     <Pressable style={styles.row} onPress={onPress}>
-      <Image source={{uri: item.avatarUrl}} style={styles.avatar} />
+      <Avatar uri={item.avatarUrl} size={52} style={styles.avatar} />
       <View style={styles.rowBody}>
         <View style={styles.nameRow}>
           <Text style={styles.name}>{item.name}</Text>
@@ -84,7 +84,7 @@ function CallRow({
             {Math.round(item.coins || 0).toLocaleString('en-IN')} coins
           </Text>
           <ClockIcon size={13} color={callsColors.purple} />
-          <Text style={styles.metaText}>{item.durationMins} mins</Text>
+          <Text style={styles.metaText}>{item.durationLabel}</Text>
         </View>
       </View>
       <View style={styles.timeCol}>

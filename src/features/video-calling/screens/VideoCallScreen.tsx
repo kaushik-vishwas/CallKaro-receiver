@@ -1,11 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  StatusBar,
-  StyleSheet,
-  View,
-} from 'react-native';
+import {ActivityIndicator, StatusBar, StyleSheet, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';
@@ -157,6 +152,9 @@ export function VideoCallScreen(): React.JSX.Element {
                   emoji: String(gift.emoji || '🎁'),
                   category: String(gift.category || ''),
                   coins: Number(gift.coins || 0),
+                  receiverInr: Number(gift.receiverInr || 0),
+                  quantity: Number(gift.quantity || 1),
+                  mediaUrl: gift.mediaUrl ? String(gift.mediaUrl) : null,
                   sentAt: gift.sentAt ? String(gift.sentAt) : undefined,
                 });
               }

@@ -22,6 +22,8 @@ export type ReceiverUser = {
   walletBalance?: number;
   pendingEarnings?: number;
   totalEarned?: number;
+  /** Rupees earned since midnight IST (for "Coins earned today"). */
+  earningsTodayInr?: number;
   earnings?: number;
   totalHours?: number;
   hoursDone?: number;

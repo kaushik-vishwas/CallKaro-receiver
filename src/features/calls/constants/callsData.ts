@@ -7,6 +7,8 @@ export type CallHistoryItem = {
   isVip: boolean;
   coins: number;
   durationMins: number;
+  /** Exact length, e.g. "4 min 5 sec". */
+  durationLabel: string;
   dayLabel: string;
   timeLabel: string;
   type: 'video' | 'missed';

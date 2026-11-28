@@ -1,5 +1,14 @@
 import {CallSession} from '@features/video-calling/types/videoCalling.types';
 import {CallHistoryItem} from '../constants/callsData';
+import {inrToCoins} from '@shared/utils/money';
+
+/** Exact call length, e.g. "4 min 5 sec" or "41 sec". */
+export function formatDurationLabel(seconds: number, fallbackMinutes = 0): string {
+  const total = Math.max(0, Math.round(Number(seconds) || fallbackMinutes * 60));
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return mins === 0 ? `${secs} sec` : `${mins} min ${secs} sec`;
+}
 
 function pad2(n: number) {
   return String(n).padStart(2, '0');
@@ -65,21 +74,19 @@ export function mapCallSessionToHistoryItem(
     !isMissed(session) && rawMinutes === 0 && session.durationSeconds > 0
       ? 1
       : rawMinutes;
-  const coins =
-    Number(session.receiverCoinsCredited) ||
-    Number(session.coinsCharged) ||
-    0;
+  // Coins the receiver actually earned on this call (same basis as the wallet).
+  const coins = inrToCoins(Number(session.receiverEarningsInr) || 0);
   const missed = isMissed(session);
 
   return {
     id: session.id,
     name: session.caller?.name || 'Caller',
-    avatarUrl:
-      session.caller?.avatarUrl ||
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop',
+    // Empty when no photo was uploaded; the list shows a silhouette instead.
+    avatarUrl: session.caller?.avatarUrl || '',
     isVip: Boolean(session.caller?.isVip || session.isVipRate),
     coins,
     durationMins: minutes,
+    durationLabel: formatDurationLabel(session.durationSeconds, minutes),
     dayLabel: formatDayLabel(when),
     timeLabel: formatClock(when),
     type: missed ? 'missed' : 'video',

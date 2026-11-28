@@ -1,15 +1,6 @@
 import React, {useCallback, useRef, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Pressable, RefreshControl, ScrollView, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {LinearGradient} from 'expo-linear-gradient';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';

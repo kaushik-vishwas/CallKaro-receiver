@@ -1,16 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
-import {
-  Alert,
-  Image,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Switch,
-  Text,
-  View,
-} from 'react-native';
+import {Image, Pressable, RefreshControl, ScrollView, StatusBar, StyleSheet, Switch, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {LinearGradient} from 'expo-linear-gradient';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';
@@ -35,6 +25,7 @@ import {
   PhoneIcon,
   PurseIcon,
 } from '@shared/components/icons';
+import {Avatar} from '@shared/components/Avatar';
 import {CoinAssetIcon} from '../components/ReceiverPermissionIcons';
 import {useScreenInsets} from '@shared/hooks';
 import {useTranslation} from '@shared/i18n';
@@ -54,8 +45,17 @@ function formatHours(value: number): string {
   return Number(value || 0).toFixed(2);
 }
 
+/** Short form for large numbers: 999 → 999, 20000 → 20.0K, 1300000 → 1.3M. */
+function formatCompact(value: number): string {
+  const n = Math.max(0, Number(value) || 0);
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
+  return n.toLocaleString('en-IN');
+}
+
 function formatCount(value: number): string {
   const n = Math.max(0, Number(value) || 0);
+  if (n >= 1_000) return formatCompact(n);
   return n < 10 ? `0${n}` : String(n);
 }
 
@@ -94,7 +94,7 @@ function CoinStack() {
 function RecentCallRow({item}: {item: CallHistoryItem}) {
   return (
     <View style={styles.recentRow}>
-      <Image source={{uri: item.avatarUrl}} style={styles.recentAvatar} />
+      <Avatar uri={item.avatarUrl} size={44} style={styles.recentAvatar} />
       <View style={styles.recentBody}>
         <View style={styles.recentNameRow}>
           <Text style={styles.recentName} numberOfLines={1}>
@@ -109,7 +109,7 @@ function RecentCallRow({item}: {item: CallHistoryItem}) {
         <View style={styles.recentMetaRow}>
           <ClockIcon size={12} color={callsColors.purple} />
           <Text style={styles.recentMeta}>
-            {item.type === 'missed' ? 'Missed' : `${item.durationMins} mins`}
+            {item.type === 'missed' ? 'Missed' : item.durationLabel}
           </Text>
         </View>
       </View>
@@ -272,18 +272,11 @@ export function DashboardScreen(): React.JSX.Element {
 
   const totalCalls = Number(user?.totalCalls ?? 0);
   const totalHours = Number(user?.totalHours ?? 0);
-  const earningsTodayInr = Number(
-    user?.earningsToday ??
-      user?.todayEarnings ??
-      user?.totalEarned ??
-      user?.earnings ??
-      0,
-  );
-  const coinsToday = Number(
-    user?.coinsEarnedToday ??
-      user?.dailyCoinsEarned ??
-      inrToCoins(earningsTodayInr),
-  );
+  // Today's earnings (IST) from the backend; coins are that amount at the current coin value.
+  const earningsTodayInr = Number(user?.earningsTodayInr ?? 0);
+  const coinsToday = inrToCoins(earningsTodayInr);
+  // Big header card: lifetime earnings in coins.
+  const totalEarnedCoins = inrToCoins(Number(user?.totalEarned ?? 0));
 
   const stats = useMemo<StatItem[]>(
     () => [
@@ -396,10 +389,13 @@ export function DashboardScreen(): React.JSX.Element {
           <View style={styles.earningsOrb} />
 
           <View style={styles.earningsText}>
-            <Text style={styles.earningsLabel}>EARNINGS TODAY</Text>
-            <Text style={styles.earningsAmount}>
-              {formatCoins(coinsToday)}
-            </Text>
+            <Text style={styles.earningsLabel}>TOTAL EARNINGS</Text>
+            <View style={styles.earningsCoinsRow}>
+              <Text style={styles.earningsAmount}>
+                {formatCompact(totalEarnedCoins)}
+              </Text>
+              <Text style={styles.earningsCoins}>coins</Text>
+            </View>
           </View>
 
           <CoinStack />
@@ -498,13 +494,12 @@ export function DashboardScreen(): React.JSX.Element {
               <View style={styles.actionIconGold}>
                 <PurseIcon size={19} color="#6C4900" />
               </View>
-              <Text style={styles.actionTitle}>Withdraw</Text>
-              <Text style={styles.actionSub}>
-                {formatCoins(
-                  inrToCoins(Number(user?.walletBalance ?? 0)),
-                )}{' '}
-                ready
-              </Text>
+              <View style={styles.actionTextWrap}>
+                <Text style={styles.actionTitle} numberOfLines={1}>Withdraw</Text>
+                <Text style={styles.actionSub} numberOfLines={1}>
+                  {`${formatCompact(inrToCoins(Number(user?.walletBalance ?? 0)))} coins ready`}
+                </Text>
+              </View>
             </LinearGradient>
           </Pressable>
 
@@ -518,8 +513,10 @@ export function DashboardScreen(): React.JSX.Element {
               <View style={styles.actionIconLight}>
                 <ChartIcon size={19} color={TEXT} />
               </View>
-              <Text style={styles.actionTitleDark}>Analytics</Text>
-              <Text style={styles.actionSubDark}>View insights</Text>
+              <View style={styles.actionTextWrap}>
+                <Text style={styles.actionTitleDark} numberOfLines={1}>Analytics</Text>
+                <Text style={styles.actionSubDark} numberOfLines={1}>View insights</Text>
+              </View>
             </View>
           </Pressable>
         </View>
@@ -885,24 +882,31 @@ const styles = StyleSheet.create({
 
   actionRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: 12,
     marginBottom: 23,
   },
 
   actionCardPressable: {
-    width: '48.1%',
+    flex: 1,
+    minWidth: 0,
     height: 83,
     borderRadius: 21,
     overflow: 'hidden',
   },
 
   actionCard: {
-    width: '100%',
+    flex: 1,
     height: 83,
     borderRadius: 21,
-    paddingHorizontal: 18,
-    paddingTop: 11,
-    justifyContent: 'center',
+    paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+
+  actionTextWrap: {
+    flex: 1,
+    minWidth: 0,
   },
 
   withdrawCard: {
@@ -935,35 +939,25 @@ const styles = StyleSheet.create({
   },
 
   actionTitle: {
-    position: 'absolute',
-    left: 74,
-    top: 23,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '800',
     color: '#4D3500',
   },
 
   actionSub: {
-    position: 'absolute',
-    left: 74,
-    top: 46,
+    marginTop: 2,
     fontSize: 12,
     color: '#82691C',
   },
 
   actionTitleDark: {
-    position: 'absolute',
-    left: 74,
-    top: 23,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '800',
     color: TEXT,
   },
 
   actionSubDark: {
-    position: 'absolute',
-    left: 74,
-    top: 46,
+    marginTop: 2,
     fontSize: 12,
     color: '#918B96',
   },

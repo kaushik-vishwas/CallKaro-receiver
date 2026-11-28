@@ -1,13 +1,6 @@
 import React, {useEffect, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Pressable, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import * as Clipboard from 'expo-clipboard';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';

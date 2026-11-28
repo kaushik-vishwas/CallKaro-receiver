@@ -1,7 +1,6 @@
 import React, {useCallback, useMemo, useState} from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Pressable,
   ScrollView,
   StatusBar,
@@ -10,12 +9,14 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import {useMessagePopup} from '@shared/components/MessagePopup';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';
 import {BankIcon, CheckIcon, LockIcon, ShieldIcon} from '@shared/components/icons';
 import {useScreenInsets} from '@shared/hooks';
-import {SecureBadge, WalletHeader} from '../components/WalletChrome';
+import {WalletHeader} from '../components/WalletChrome';
+import {StepBar} from '../components/StepBar';
 import {
   EMPTY_BANK,
   WITHDRAW_QUICK_AMOUNTS,
@@ -29,6 +30,26 @@ import {WalletSummary, walletService} from '../services/wallet.service';
 type NavigationProp = NativeStackNavigationProp<Record<string, object | undefined>>;
 
 export function WithdrawScreen(): React.JSX.Element {
+  // In-app popup instead of the phone's plain alert.
+  const {show: showPopup, popup} = useMessagePopup();
+  const Alert = {
+    alert: (
+      title: string,
+      message?: string,
+      buttons?: {text: string; style?: string; onPress?: () => void}[],
+    ) => {
+      const primary = buttons && buttons.length ? buttons[buttons.length - 1] : undefined;
+      const secondary = buttons && buttons.length > 1 ? buttons[0] : undefined;
+      showPopup({
+        title,
+        message: message ?? '',
+        primaryLabel: primary?.text,
+        onPrimary: primary?.onPress,
+        secondaryLabel: secondary?.text,
+        onSecondary: secondary?.onPress,
+      });
+    },
+  };
   const navigation = useNavigation<NavigationProp>();
   const insets = useScreenInsets();
   const [wallet, setWallet] = useState<WalletSummary | null>(null);
@@ -36,7 +57,7 @@ export function WithdrawScreen(): React.JSX.Element {
   const [submitting, setSubmitting] = useState(false);
   const [amount, setAmount] = useState(0);
 
-  const feeRate = wallet?.feeRate ?? 0.03;
+  const feeRate = wallet?.feeRate ?? 0;
   const fee = useMemo(
     () => calcWithdrawFee(amount, feeRate),
     [amount, feeRate],
@@ -93,6 +114,17 @@ export function WithdrawScreen(): React.JSX.Element {
   );
 
   const onContinue = async () => {
+    if (maxWithdrawable <= 0) {
+      Alert.alert(
+        'No amount available',
+        `Your wallet needs more than ₹${(wallet?.minBalanceInr ?? 0).toLocaleString('en-IN')} before you can withdraw.`,
+      );
+      return;
+    }
+    if (!(amount > 0)) {
+      Alert.alert('Enter amount', 'Choose or enter the amount you want to withdraw.');
+      return;
+    }
     if (!bank.verified) {
       Alert.alert(
         'Bank details required',
@@ -108,10 +140,10 @@ export function WithdrawScreen(): React.JSX.Element {
       return;
     }
     const safe = Math.min(Math.max(amount, 0), maxWithdrawable);
-    if (safe < (wallet?.minWithdrawInr ?? 100)) {
+    if (safe < (wallet?.minWithdrawInr ?? 0)) {
       Alert.alert(
         'Amount too low',
-        `Minimum withdrawal is ₹${(wallet?.minWithdrawInr ?? 100).toLocaleString('en-IN')}.`,
+        `Minimum withdrawal is ₹${(wallet?.minWithdrawInr ?? 0).toLocaleString('en-IN')}.`,
       );
       return;
     }
@@ -137,14 +169,14 @@ export function WithdrawScreen(): React.JSX.Element {
   };
 
   return (
+    <>
     <View style={[styles.root, {paddingTop: insets.top}]}>
       <StatusBar barStyle="dark-content" />
       <WalletHeader
-        eyebrow="STEP 1 OF 3"
         title="Withdraw"
         onBack={() => navigation.goBack()}
-        right={<SecureBadge />}
       />
+      <StepBar current={1} />
 
       {loading && !wallet ? (
         <ActivityIndicator
@@ -159,13 +191,15 @@ export function WithdrawScreen(): React.JSX.Element {
               paddingBottom: insets.bottom + 120,
             }}
             keyboardShouldPersistTaps="handled">
-            <Text style={styles.availableLabel}>AVAILABLE TO WITHDRAW</Text>
-            <Text style={styles.availableValue}>{formatInr(balanceInr)}</Text>
-            <Text style={styles.maxHint}>
-              Max withdrawable {formatInr(maxWithdrawable, 0)} (₹
-              {(wallet?.minBalanceInr ?? 1000).toLocaleString('en-IN')} must
-              remain)
-            </Text>
+            <View style={styles.availableRow}>
+              <Text style={styles.availableLabel} numberOfLines={1}>Available to withdraw</Text>
+              <Text style={styles.availableValue} numberOfLines={1}>{formatInr(balanceInr)}</Text>
+            </View>
+            <View style={styles.maxPill}>
+              <Text style={styles.maxHint} numberOfLines={1}>
+                Max {formatInr(maxWithdrawable, 0)} · ₹{(wallet?.minBalanceInr ?? 0).toLocaleString('en-IN')} stays in wallet
+              </Text>
+            </View>
 
             <View style={styles.amountCard}>
               <Text style={styles.transferLabel}>YOU&apos;RE TRANSFERRING</Text>
@@ -184,7 +218,7 @@ export function WithdrawScreen(): React.JSX.Element {
               <View style={styles.chips}>
                 {quickAmounts.map(value => {
                   const active = amount === value;
-                  return (
+                return (
                     <Pressable
                       key={value}
                       onPress={() => setAmount(value)}
@@ -270,7 +304,7 @@ export function WithdrawScreen(): React.JSX.Element {
             style={[styles.footer, {paddingBottom: Math.max(insets.bottom, 16)}]}>
             <Pressable
               style={[styles.cta, submitting && styles.ctaDisabled]}
-              disabled={submitting || maxWithdrawable <= 0}
+              disabled={submitting}
               onPress={onContinue}>
               {submitting ? (
                 <ActivityIndicator color={walletColors.white} />
@@ -291,32 +325,45 @@ export function WithdrawScreen(): React.JSX.Element {
         </>
       )}
     </View>
+    {popup}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   root: {flex: 1, backgroundColor: walletColors.background},
+  availableRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginTop: 6,
+  },
   availableLabel: {
-    textAlign: 'center',
-    fontSize: 11,
-    fontWeight: '700',
+    fontSize: 13,
+    fontWeight: '600',
     color: walletColors.textMuted,
-    letterSpacing: 0.5,
   },
   availableValue: {
-    textAlign: 'center',
-    marginTop: 4,
-    fontSize: 14,
-    fontWeight: '700',
+    fontSize: 18,
+    fontWeight: '800',
     color: walletColors.text,
   },
-  maxHint: {
-    textAlign: 'center',
-    marginTop: 4,
+  maxPill: {
+    alignSelf: 'center',
+    maxWidth: '100%',
+    marginTop: 8,
     marginBottom: 16,
-    fontSize: 11,
-    color: walletColors.textMuted,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: '#F3E5FF',
+  },
+  maxHint: {
+    fontSize: 12,
     fontWeight: '600',
+    color: '#6B5B7A',
+    textAlign: 'center',
   },
   amountCard: {
     backgroundColor: walletColors.white,

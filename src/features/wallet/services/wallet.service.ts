@@ -1,10 +1,5 @@
 import {apiClient} from '@services/api/client';
-import {
-  BankAccount,
-  WalletTransaction,
-  calcWithdrawFee,
-  calcNetReceive,
-} from '../constants/walletTheme';
+import {BankAccount, WalletTransaction} from '../constants/walletTheme';
 
 export type WalletBreakdownItem = {
   id: string;
@@ -196,16 +191,6 @@ export const walletService = {
       throw new Error(data.message || 'Failed to load withdrawal');
     }
     return withdrawal;
-  },
+  }
 
-  previewFees(amountInr: number, feeRate = 0.03) {
-    if (feeRate === 0.03) {
-      return {
-        feeInr: calcWithdrawFee(amountInr),
-        netInr: calcNetReceive(amountInr),
-      };
-    }
-    const feeInr = Math.round(amountInr * feeRate);
-    return {feeInr, netInr: Math.max(0, amountInr - feeInr)};
-  },
 };

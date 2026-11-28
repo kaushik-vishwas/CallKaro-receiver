@@ -1,12 +1,41 @@
-/** Purchase / ledger rate: 2500 coins = ₹100 → 1 coin = ₹0.04 */
-export const COINS_PER_100_INR = 2500;
+/**
+ * Coin ↔ rupee value, set by the admin panel (Call Rates tab) and delivered by
+ * the backend on login / session restore (`coinsPerRupee`). Until the first
+ * response arrives, the last known value is used.
+ */
+let coinsPerRupee = 25;
+
+export function setCoinsPerRupee(value: unknown): void {
+  const num = Number(value);
+  if (Number.isFinite(num) && num > 0) {
+    coinsPerRupee = num;
+  }
+}
+
+export function getCoinsPerRupee(): number {
+  return coinsPerRupee;
+}
+
+/** Receiver's percent of call and chat rupees (admin Call Rates tab). */
+let callReceiverPercent = 40;
+
+export function setCallReceiverPercent(value: unknown): void {
+  const num = Number(value);
+  if (Number.isFinite(num) && num >= 0 && num <= 100) {
+    callReceiverPercent = num;
+  }
+}
+
+export function getCallReceiverPercent(): number {
+  return callReceiverPercent;
+}
 
 export function inrToCoins(amountInr: number): number {
-  return Math.round((Number(amountInr) || 0) * (COINS_PER_100_INR / 100));
+  return Math.round((Number(amountInr) || 0) * coinsPerRupee);
 }
 
 export function coinsToInr(coins: number): number {
-  return Math.round(((Number(coins) || 0) * 100) / COINS_PER_100_INR * 100) / 100;
+  return Math.round(((Number(coins) || 0) / coinsPerRupee) * 100) / 100;
 }
 
 export function formatCoins(amount: number, opts?: {suffix?: boolean}): string {

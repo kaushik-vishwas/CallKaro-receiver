@@ -49,7 +49,6 @@ export const EMPTY_BANK: BankAccount = {
 };
 
 export const WITHDRAW_QUICK_AMOUNTS = [2000, 5000, 10000] as const;
-export const PLATFORM_FEE_RATE = 0.03;
 
 export function formatInr(amount: number, decimals = 2): string {
   return `₹ ${amount.toLocaleString('en-IN', {
@@ -58,10 +57,11 @@ export function formatInr(amount: number, decimals = 2): string {
   })}`;
 }
 
-export function calcWithdrawFee(amount: number, feeRate = PLATFORM_FEE_RATE): number {
+/** Fee rate comes from the backend (admin Monetary Config), never a fixed value. */
+export function calcWithdrawFee(amount: number, feeRate: number): number {
   return Math.round(amount * feeRate);
 }
 
-export function calcNetReceive(amount: number, feeRate = PLATFORM_FEE_RATE): number {
+export function calcNetReceive(amount: number, feeRate: number): number {
   return Math.max(0, amount - calcWithdrawFee(amount, feeRate));
 }

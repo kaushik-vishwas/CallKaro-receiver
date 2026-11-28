@@ -16,7 +16,12 @@ export type CallGift = {
   name: string;
   emoji: string;
   category: string;
+  /** For the receiver: the coins they earned from this gift (their share). */
   coins: number;
+  /** For the receiver: the rupees added to their wallet from this gift. */
+  receiverInr?: number;
+  quantity?: number;
+  mediaUrl?: string | null;
   sentAt?: string;
 };
 
@@ -36,6 +41,8 @@ export type CallSession = {
   provider: CallProvider;
   providerPayload: Record<string, unknown>;
   coinRatePerMinute: number;
+  /** Coins the receiver keeps per minute, after the platform split. */
+  receiverCoinsPerMinute?: number;
   baseCoinRatePerMinute?: number;
   isVipRate?: boolean;
   startedAt?: string;
@@ -45,6 +52,8 @@ export type CallSession = {
   billedMinutes: number;
   coinsCharged: number;
   giftsCoinsCharged?: number;
+  /** Coins the receiver earned from gifts on this call (their share). */
+  receiverGiftCoinsCredited?: number;
   gifts?: CallGift[];
   receiverCoinsCredited?: number;
   receiverEarningsInr?: number;

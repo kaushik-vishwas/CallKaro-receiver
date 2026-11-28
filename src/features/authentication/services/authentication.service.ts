@@ -1,15 +1,20 @@
 import {apiClient} from '@services/api/client';
 import {STORAGE_KEYS, storageService} from '@services/storage';
 import {ReceiverUser} from '@shared/types';
+import {setCallReceiverPercent, setCoinsPerRupee} from '@shared/utils/money';
 
 type AuthEnvelope = {
   token?: string;
   accessToken?: string;
   user?: ReceiverUser;
+  coinsPerRupee?: number;
+  callSplit?: {receiverPercent?: number};
   data?: {
     token?: string;
     accessToken?: string;
     user?: ReceiverUser;
+    coinsPerRupee?: number;
+    callSplit?: {receiverPercent?: number};
     mustChangePassword?: boolean;
   };
   mustChangePassword?: boolean;
@@ -27,6 +32,14 @@ function pickToken(dto: AuthEnvelope): string | null {
 }
 
 function pickUser(dto: AuthEnvelope): ReceiverUser | null {
+  const coinsPerRupee = dto.coinsPerRupee ?? dto.data?.coinsPerRupee;
+  if (coinsPerRupee !== undefined) {
+    setCoinsPerRupee(coinsPerRupee);
+  }
+  const callSplit = dto.callSplit ?? dto.data?.callSplit;
+  if (callSplit) {
+    setCallReceiverPercent(callSplit.receiverPercent);
+  }
   const user = dto.user ?? dto.data?.user ?? null;
   if (!user?.id) {
     return null;

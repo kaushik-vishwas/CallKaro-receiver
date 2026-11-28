@@ -18,6 +18,7 @@ import {useScreenInsets} from '@shared/hooks';
 import {videoCallingService} from '../services/videoCalling.service';
 import {CallSession} from '../types/videoCalling.types';
 import {formatCallTimer} from '../utils/formatCallTimer';
+import {inrToCoins} from '@shared/utils/money';
 
 type Route = RouteProp<MainStackParamList, typeof ROUTE_NAMES.CALL_RECAP>;
 type Nav = NativeStackNavigationProp<MainStackParamList>;
@@ -107,8 +108,12 @@ export function CallRecapScreen(): React.JSX.Element {
     );
   }
 
-  const talkCoins = Number(session.receiverCoinsCredited || 0);
-  const giftCoins = Number(session.giftsCoinsCharged || 0);
+  const giftCoins = Number(session.receiverGiftCoinsCredited || 0);
+  // Talk coins = what the receiver finally earned from the call (gifts excluded).
+  const talkCoins = Math.max(
+    0,
+    inrToCoins(Number(session.receiverEarningsInr || 0)) - giftCoins,
+  );
   const totalCoins = talkCoins + giftCoins;
   const durationLabel = formatCallTimer(session.durationSeconds || 0);
   const durationMinutes =
@@ -119,7 +124,7 @@ export function CallRecapScreen(): React.JSX.Element {
   const talkRate =
     talkCoins > 0 && billed > 0
       ? Math.round(talkCoins / Math.max(1, Number(session.billedMinutes) || billed))
-      : Math.round(session.coinRatePerMinute || 0);
+      : Math.round(session.receiverCoinsPerMinute || 0);
   const callerName = session.caller.name || 'Caller';
   const callerAge = session.caller.age;
   const callerLabel =

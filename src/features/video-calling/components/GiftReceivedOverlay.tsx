@@ -2,6 +2,7 @@ import React, {useEffect, useMemo, useRef} from 'react';
 import {
   Animated,
   Easing,
+  Image,
   Modal,
   StyleSheet,
   Text,
@@ -156,10 +157,24 @@ export function GiftReceivedOverlay({
             },
           ]}
         >
-          <Text style={styles.emoji}>{gift.emoji || '🎁'}</Text>
-          <Text style={styles.title}>{gift.name || 'Gift'}</Text>
+          {gift.mediaUrl ? (
+            <Image
+              source={{uri: gift.mediaUrl}}
+              style={styles.media}
+              resizeMode="contain"
+            />
+          ) : (
+            <Text style={styles.emoji}>{gift.emoji || '🎁'}</Text>
+          )}
+          <Text style={styles.title}>
+            {gift.name || 'Gift'}
+            {(gift.quantity || 1) > 1 ? ` × ${gift.quantity}` : ''}
+          </Text>
           <Text style={styles.coins}>
             +{(gift.coins || 0).toLocaleString('en-IN')} coins
+            {gift.receiverInr && gift.receiverInr > 0
+              ? ` · ₹${gift.receiverInr.toLocaleString('en-IN', {maximumFractionDigits: 2})}`
+              : ''}
           </Text>
         </Animated.View>
       </View>
@@ -195,6 +210,11 @@ const styles = StyleSheet.create({
   emoji: {
     fontSize: 72,
     lineHeight: 84,
+    marginBottom: 6,
+  },
+  media: {
+    width: 120,
+    height: 120,
     marginBottom: 6,
   },
   title: {

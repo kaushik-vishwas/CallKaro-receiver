@@ -1,15 +1,12 @@
 import type {CallSession} from '../types/videoCalling.types';
+import {coinsToInr} from '@shared/utils/money';
 
-/** Matches backend defaults: RECEIVER_COINS_PER_VIDEO_MINUTE / COINS_PER_100_INR */
-const RECEIVER_COINS_PER_MINUTE = 800;
-const COINS_PER_100_INR = 2500;
-/** Receiver keeps 40% of gross INR; agent 20% / admin 40%. */
-const RECEIVER_INR_SHARE = 0.4;
-
-export function receiverInrPerMinute(): number {
-  return (
-    ((RECEIVER_COINS_PER_MINUTE * 100) / COINS_PER_100_INR) * RECEIVER_INR_SHARE
-  );
+/**
+ * Receiver's rupees per minute for this call: the coins the backend says the
+ * receiver keeps per minute (after the platform split), converted to ₹.
+ */
+export function receiverInrPerMinute(session: CallSession | null | undefined): number {
+  return coinsToInr(Number(session?.receiverCoinsPerMinute) || 0);
 }
 
 /**
@@ -24,7 +21,7 @@ export function estimateLiveEarningsInr(
   if (!session) {
     return 0;
   }
-  const rate = receiverInrPerMinute();
+  const rate = receiverInrPerMinute(session);
   const billed = Math.max(0, Number(session.billedMinutes) || 0);
   const server = Math.max(0, Number(session.receiverEarningsInr) || 0);
   const minuteCredited = billed * rate;

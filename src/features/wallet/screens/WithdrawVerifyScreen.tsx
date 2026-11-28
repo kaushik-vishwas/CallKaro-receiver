@@ -1,7 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Pressable,
   StatusBar,
   StyleSheet,
@@ -9,12 +8,14 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import {useMessagePopup} from '@shared/components/MessagePopup';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import {ROUTE_NAMES} from '@app/navigation/routeNames';
 import {BankIcon, CheckIcon} from '@shared/components/icons';
 import {useScreenInsets} from '@shared/hooks';
 import {WalletHeader} from '../components/WalletChrome';
+import {StepBar} from '../components/StepBar';
 import {EMPTY_BANK, walletColors} from '../constants/walletTheme';
 import {
   WithdrawalBank,
@@ -40,6 +41,26 @@ const OTP_LEN = 4;
 const OTP_TTL_SEC = 5 * 60;
 
 export function WithdrawVerifyScreen(): React.JSX.Element {
+  // In-app popup instead of the phone's plain alert.
+  const {show: showPopup, popup} = useMessagePopup();
+  const Alert = {
+    alert: (
+      title: string,
+      message?: string,
+      buttons?: {text: string; style?: string; onPress?: () => void}[],
+    ) => {
+      const primary = buttons && buttons.length ? buttons[buttons.length - 1] : undefined;
+      const secondary = buttons && buttons.length > 1 ? buttons[0] : undefined;
+      showPopup({
+        title,
+        message: message ?? '',
+        primaryLabel: primary?.text,
+        onPrimary: primary?.onPress,
+        secondaryLabel: secondary?.text,
+        onSecondary: secondary?.onPress,
+      });
+    },
+  };
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute<Route>();
   const insets = useScreenInsets();
@@ -147,20 +168,14 @@ export function WithdrawVerifyScreen(): React.JSX.Element {
   const ss = String(seconds % 60).padStart(2, '0');
 
   return (
+    <>
     <View style={[styles.root, {paddingTop: insets.top}]}>
       <StatusBar barStyle="dark-content" />
       <WalletHeader
-        eyebrow="STEP 2 OF 3"
         title="Verify identity"
         onBack={() => navigation.goBack()}
-        right={
-          <View style={styles.steps}>
-            <View style={[styles.seg, styles.segOn]} />
-            <View style={[styles.seg, styles.segOn]} />
-            <View style={styles.seg} />
-          </View>
-        }
       />
+      <StepBar current={2} />
 
       <View style={styles.body}>
         <View style={styles.bankCard}>
@@ -243,6 +258,8 @@ export function WithdrawVerifyScreen(): React.JSX.Element {
         </Pressable>
       </View>
     </View>
+    {popup}
+    </>
   );
 }
 

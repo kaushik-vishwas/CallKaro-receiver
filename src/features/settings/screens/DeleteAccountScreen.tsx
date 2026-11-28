@@ -1,14 +1,6 @@
 import React, {useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Modal,
-  Pressable,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Modal, Pressable, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {useNavigation} from '@react-navigation/native';
 import {useAppDispatch} from '@state/types';
 import {logoutReceiver} from '@features/authentication/store/authentication.slice';

@@ -1,15 +1,6 @@
 import React, {useCallback, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {useScreenInsets} from '@shared/hooks';
 import {SecureBadge, WalletHeader} from '../components/WalletChrome';

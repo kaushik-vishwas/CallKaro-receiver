@@ -40,6 +40,7 @@ function mapCall(row: Record<string, unknown>): CallSession {
     provider: String(row.provider || 'mock') as CallSession['provider'],
     providerPayload: (row.providerPayload as Record<string, unknown>) || {},
     coinRatePerMinute: Number(row.coinRatePerMinute || 0),
+    receiverCoinsPerMinute: Number(row.receiverCoinsPerMinute || 0),
     baseCoinRatePerMinute:
       row.baseCoinRatePerMinute != null
         ? Number(row.baseCoinRatePerMinute)
@@ -52,6 +53,7 @@ function mapCall(row: Record<string, unknown>): CallSession {
     billedMinutes: Number(row.billedMinutes || 0),
     coinsCharged: Number(row.coinsCharged || 0),
     giftsCoinsCharged: Number(row.giftsCoinsCharged || 0),
+    receiverGiftCoinsCredited: Number(row.receiverGiftCoinsCredited || 0),
     gifts: Array.isArray(row.gifts)
       ? (row.gifts as Record<string, unknown>[]).map(g => ({
           id: String(g.id || ''),

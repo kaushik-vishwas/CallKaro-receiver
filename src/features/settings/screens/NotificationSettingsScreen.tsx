@@ -1,13 +1,6 @@
 import React, {useCallback, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  StatusBar,
-  StyleSheet,
-  Switch,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, StatusBar, StyleSheet, Switch, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {useFocusEffect} from '@react-navigation/native';
 import {useScreenInsets} from '@shared/hooks';
 import {

@@ -1,14 +1,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  Pressable,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Image, Pressable, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {LinearGradient} from 'expo-linear-gradient';
 import {RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
@@ -164,7 +156,8 @@ export function IncomingCallScreen(): React.JSX.Element {
   const isVip = Boolean(session.caller.isVip || session.isVipRate);
   const city = session.caller.city?.trim();
   const metaLine = [city, isVip ? 'VIP' : null].filter(Boolean).join(' · ');
-  const coinsPerMin = Math.max(0, Math.round(session.coinRatePerMinute || 0));
+  // What the receiver keeps per minute (final, after the platform split).
+  const coinsPerMin = Math.max(0, Math.round(session.receiverCoinsPerMinute || 0));
 
   return (
     <View style={styles.root}>

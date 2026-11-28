@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
-import {Alert, Pressable, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Pressable, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {Alert} from '@shared/components/MessagePopup';
 import {LinearGradient} from 'expo-linear-gradient';
 import {useNavigation} from '@react-navigation/native';
 import {useAppDispatch, useAppSelector} from '@state/types';
